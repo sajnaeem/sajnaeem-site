@@ -89,36 +89,27 @@ h2{font-weight:600;font-size:clamp(26px,3.4vw,32px);letter-spacing:-.035em;line-
 .card .link:hover{text-decoration:underline}
 .card .link.off{color:var(--muted);font-weight:400}
 
-/* project slider */
-.slider{position:relative}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:16px;scrollbar-width:none;border-radius:20px}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:1fr 1.25fr;gap:36px;align-items:center;background:var(--soft);border-radius:20px;padding:36px}
-.slide .tag{margin-bottom:10px}
-.slide h3{font-weight:600;font-size:26px;letter-spacing:-.03em;line-height:1.15}
-.slide h3 span{font-weight:400;color:var(--muted)}
-.slide p{color:var(--ink-2);font-size:15.5px;margin-top:10px}
-.slide .note{font-size:12.5px;color:var(--muted);margin-top:10px}
-.slide .go{display:inline-block;margin-top:20px;font-size:14px;font-weight:500;background:var(--ink);color:#fff;text-decoration:none;padding:10px 18px;border-radius:999px}
-.slide .go:hover{background:#27272A}
+/* project banners */
+.banners{display:grid;gap:16px}
+.banner{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center;background:var(--soft);border-radius:20px;padding:32px}
+.banner:nth-child(even) .txt{order:2}
+.banner .tag{margin-bottom:10px}
+.banner h3{font-weight:600;font-size:24px;letter-spacing:-.03em;line-height:1.15}
+.banner h3 span{font-weight:400;color:var(--muted)}
+.banner p{color:var(--ink-2);font-size:15px;margin-top:10px}
+.banner .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.banner .go{display:inline-block;margin-top:18px;font-size:14px;font-weight:500;background:var(--ink);color:#fff;text-decoration:none;padding:9px 17px;border-radius:999px}
+.banner .go:hover{background:#27272A}
 .shot{display:block;text-decoration:none;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.10);transition:transform .25s}
-.shot:hover{transform:translateY(-2px)}
-.shot .bar{display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;background:#EDEDF0;border-bottom:1px solid #E2E2E6}
+a.shot:hover{transform:translateY(-2px)}
+.shot .bar{display:flex;align-items:center;gap:6px;height:26px;padding:0 12px;background:#EDEDF0;border-bottom:1px solid #E2E2E6}
 .shot .bar i{width:9px;height:9px;border-radius:50%;background:#D4D4D8;display:block}
 .shot .bar span{margin-left:10px;font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shot img{display:block;width:100%;height:auto}
-.ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
-.dots{display:flex;gap:6px}
-.dots button{width:8px;height:8px;border-radius:999px;border:0;background:#D4D4D8;cursor:pointer;padding:0;transition:width .25s,background .25s}
-.dots button.on{width:26px;background:var(--ink)}
-.arrows{display:flex;align-items:center;gap:8px}
-.count{font-family:var(--mono);font-size:12px;color:var(--muted);margin-right:6px}
-.arrows button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;color:var(--ink)}
-.arrows button:hover{border-color:var(--ink)}
 @media (max-width:860px){
-  .slide{grid-template-columns:1fr;gap:22px;padding:22px}
-  .slide .shot{order:-1}
-  .slide h3{font-size:22px}
+  .banner{grid-template-columns:1fr;gap:20px;padding:22px}
+  .banner .txt,.banner:nth-child(even) .txt{order:2}
+  .banner h3{font-size:21px}
 }
 
 /* previously: SALIENTS */
@@ -213,7 +204,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <div class="stat"><div class="n">40</div><div class="l">people in the division I co-led</div></div>
     <div class="stat"><div class="n">10+ yrs</div><div class="l">leading teams and making decisions from data</div></div>
     <div class="stat"><div class="n">BSc</div><div class="l">Psychology, Nottingham Trent University</div></div>
-    <div class="stat"><div class="n">9</div><div class="l">AI tools built</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">AI tools built</div></div>
   </div>
 </header>
 
@@ -224,9 +215,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <p>Personal projects built with AI, without a coding background. I start from a real problem and keep a human in charge of every decision.</p>
     </div>
 
-    <div class="slider" aria-roledescription="carousel" aria-label="Projects">
-      <div class="track" id="track">
-        <article class="slide" aria-roledescription="slide" aria-label="1 of 9">
+    <div class="banners">
+        <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
             <h3>Rail Text Triage</h3>
@@ -234,9 +224,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
             <p class="note">A personal project using made-up messages. Not connected to, or endorsed by, British Transport Police or any live service.</p>
             <a class="go" href="https://rail-text-triage.vercel.app" rel="noopener">View the prototype ↗</a>
           </div>
-          <a class="shot" href="https://rail-text-triage.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>rail-text-triage.vercel.app</span></div><img src="/img/triage.webp" width="760" height="475" alt="Rail Text Triage control-room queue" loading="eager"></a>
+          <a class="shot" href="https://rail-text-triage.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>rail-text-triage.vercel.app</span></div><img src="/img/triage.webp" width="760" height="475" alt="Rail Text Triage control-room queue" loading="lazy"></a>
         </article>
-        <article class="slide" aria-roledescription="slide" aria-label="2 of 9">
+        <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
             <h3>Area Report Card</h3>
@@ -246,7 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           </div>
           <a class="shot" href="https://area-report-card.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>area-report-card.vercel.app</span></div><img src="/img/area.webp" width="760" height="475" alt="Area Report Card showing twelve months of recorded crime for a London postcode" loading="lazy"></a>
         </article>
-        <article class="slide" aria-roledescription="slide" aria-label="3 of 9">
+        <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
             <h3>Shift Recovery Planner</h3>
@@ -256,7 +246,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           </div>
           <a class="shot" href="https://shift-recovery-planner.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>shift-recovery-planner.vercel.app</span></div><img src="/img/shift.webp" width="760" height="475" alt="Shift Recovery Planner dashboard with recovery, sleep and shift tiles" loading="lazy"></a>
         </article>
-        <article class="slide" aria-roledescription="slide" aria-label="4 of 9">
+        <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
             <h3>WHOOP Daily</h3>
@@ -266,7 +256,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           </div>
           <a class="shot" href="https://whoop-daily-drab.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>whoop-daily-drab.vercel.app</span></div><img src="/img/whoop.webp" width="760" height="475" alt="Illustration of the WHOOP Daily dashboard with sample numbers" loading="lazy"></a>
         </article>
-        <article class="slide" aria-roledescription="slide" aria-label="5 of 9">
+        <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
             <h3>Speedi Plates</h3>
@@ -275,7 +265,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           </div>
           <a class="shot" href="https://speedi-plates.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>speedi-plates.vercel.app</span></div><img src="/img/speedi.webp" width="760" height="475" alt="Speedi Plates showing a day of meals matched to macro targets" loading="lazy"></a>
         </article>
-        <article class="slide" aria-roledescription="slide" aria-label="6 of 9">
+        <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
             <h3>Home Resilience Monitor</h3>
@@ -285,7 +275,17 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           </div>
           <a class="shot" href="https://saj-home-resilience.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>saj-home-resilience.vercel.app</span></div><img src="/img/home.webp" width="760" height="475" alt="Home Resilience Monitor showing All clear" loading="lazy"></a>
         </article>
-        <article class="slide" aria-roledescription="slide" aria-label="7 of 9">
+        <article class="banner">
+          <div class="txt">
+            <span class="tag dev"><i></i>In development</span>
+            <h3>Home Energy</h3>
+            <p>Energy bills are one of the biggest costs for a household, but smart-meter data sits unread in an app. This dashboard pulls our home's gas and electricity usage automatically and shows the daily cost, an estimated monthly bill, heating hours and the electricity that's always on in the background. A weekly report flags anything unusual, so we can spot waste early.</p>
+            <p class="note">Every number stays hidden until a PIN is entered, because it's my family's data.</p>
+            <a class="go" href="https://home-energy-dashboard-saj23.vercel.app" rel="noopener">View live ↗</a>
+          </div>
+          <a class="shot" href="https://home-energy-dashboard-saj23.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>home-energy-dashboard-saj23.vercel.app</span></div><img src="/img/energy.webp" width="760" height="475" alt="Home Energy dashboard with every figure hidden until a PIN is entered" loading="lazy"></a>
+        </article>
+        <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
             <h3>Janazah Guide</h3>
@@ -295,7 +295,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           </div>
           <a class="shot" href="https://janazah-guide.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>janazah-guide.vercel.app</span></div><img src="/img/janazah.webp" width="760" height="475" alt="Janazah Guide postcode search page" loading="lazy"></a>
         </article>
-        <article class="slide" aria-roledescription="slide" aria-label="8 of 9">
+        <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
             <h3>Munib <span>منيب</span></h3>
@@ -305,7 +305,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           </div>
           <a class="shot" href="mailto:sajawal_naeem@hotmail.com?subject=Munib%20TestFlight%20invite" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>Munib · iPhone app</span></div><img src="/img/munib.webp" width="760" height="475" alt="Munib welcome screen" loading="lazy"></a>
         </article>
-        <article class="slide" aria-roledescription="slide" aria-label="9 of 9">
+        <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
             <h3>Market Data Dashboard</h3>
@@ -315,11 +315,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           </div>
           <a class="shot" href="https://alt-funding-monitor.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>alt-funding-monitor.vercel.app</span></div><img src="/img/crypto.webp" width="760" height="475" alt="Market data dashboard summary page" loading="lazy"></a>
         </article>
-      </div>
-      <div class="ctrl">
-        <div class="dots" id="dots"></div>
-        <div class="arrows"><span class="count" id="count">01 / 05</span><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div>
-      </div>
     </div>
 
     <div class="prev">
@@ -396,22 +391,5 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   <div class="wrap"><span>© 2026 Saj Naeem (Sajawal Naeem)</span><span>Built with Claude</span></div>
 </footer>
 
-<script>
-(function(){
-  var t=document.getElementById('track'),slides=t.children,n=slides.length,dots=document.getElementById('dots'),count=document.getElementById('count'),i=0,timer;
-  for(var k=0;k<n;k++){(function(k){var b=document.createElement('button');b.setAttribute('aria-label','Show project '+(k+1));b.onclick=function(){go(k);stop()};dots.appendChild(b)})(k)}
-  function pad(x){return (x<10?'0':'')+x}
-  function mark(){for(var k=0;k<n;k++)dots.children[k].className=k===i?'on':'';count.textContent=pad(i+1)+' / '+pad(n)}
-  function go(k){i=(k+n)%n;t.scrollTo({left:slides[i].offsetLeft-t.offsetLeft,behavior:'smooth'});mark()}
-  document.getElementById('prev').onclick=function(){go(i-1);stop()};
-  document.getElementById('next').onclick=function(){go(i+1);stop()};
-  var st;t.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(function(){var k=Math.round(t.scrollLeft/t.clientWidth);if(k!==i){i=k;mark()}},80)});
-  function start(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;stop();timer=setInterval(function(){go(i+1)},6500)}
-  function stop(){clearInterval(timer)}
-  t.addEventListener('mouseenter',stop);t.addEventListener('mouseleave',start);t.addEventListener('touchstart',stop,{passive:true});
-  document.addEventListener('keydown',function(e){var r=t.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;if(e.key==='ArrowRight'){go(i+1);stop()}if(e.key==='ArrowLeft'){go(i-1);stop()}});
-  mark();start();
-})();
-</script>
 </body>
 </html>
