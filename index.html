@@ -112,6 +112,15 @@ a.shot:hover{transform:translateY(-2px)}
   .banner h3{font-size:21px}
 }
 
+/* free resource strip */
+.res{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:20px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;text-decoration:none;transition:border-color .2s}
+.res:hover{border-color:var(--ink)}
+.res .k{font-family:var(--mono);font-size:11.5px;color:var(--green);letter-spacing:.03em}
+.res b{font-weight:600;font-size:15.5px;display:block}
+.res p{font-size:14px;color:var(--ink-2);margin-top:2px}
+.res .go2{font-size:14px;font-weight:500;color:var(--accent);white-space:nowrap}
+@media (max-width:860px){.res{grid-template-columns:1fr;gap:8px}}
+
 /* previously: SALIENTS */
 .prev{margin-top:16px;border-radius:16px;background:var(--soft);padding:20px 24px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
 .prev .k{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.03em}
@@ -182,6 +191,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <a class="mark" href="#top">Saj Naeem</a>
     <ul>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="/emergency-kit/">Emergency kit</a></li>
       <li><a href="#thinking">How I think</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -316,6 +326,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           <a class="shot" href="https://alt-funding-monitor.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>alt-funding-monitor.vercel.app</span></div><img src="/img/crypto.webp" width="760" height="475" alt="Market data dashboard summary page" loading="lazy"></a>
         </article>
     </div>
+
+    <a class="res" href="/emergency-kit/">
+      <div class="k">FREE RESOURCE</div>
+      <div>
+        <b>Two-week home emergency kit</b>
+        <p>The checklist I use for my own home: 72 items sorted by priority, each with a plain reason. Download it as a spreadsheet and make your own version.</p>
+      </div>
+      <div class="go2">View and download →</div>
+    </a>
 
     <div class="prev">
       <div class="k">PREVIOUSLY<br>2022 – 2026</div>
