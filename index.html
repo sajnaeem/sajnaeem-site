@@ -91,6 +91,10 @@ h2{font-weight:600;font-size:clamp(26px,3.4vw,32px);letter-spacing:-.035em;line-
 
 /* project banners */
 .banners{display:grid;gap:16px}
+.cat{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:36px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.head + .cat{margin-top:0}
+.cat h3{font-weight:600;font-size:17px;letter-spacing:-.02em}
+.cat span{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .banner{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center;background:var(--soft);border-radius:20px;padding:32px}
 .banner:nth-child(even) .txt{order:2}
 .banner .tag{margin-bottom:10px}
@@ -225,7 +229,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <p>Personal projects built with AI, without a coding background. I start from a real problem and keep a human in charge of every decision.</p>
     </div>
 
+    <div class="cat"><h3>Public safety</h3><span>2 projects</span></div>
     <div class="banners">
+        <article class="banner">
+          <div class="txt">
+            <span class="tag dev"><i></i>In development</span>
+            <h3>Area Report Card</h3>
+            <p>Public data about a neighbourhood is spread across many official sources and hard for most people to read. Enter a postcode or place name in England, Wales or Northern Ireland and it builds one plain report with a map: twelve months of recorded crime and what happened to the cases, who lives there according to the census, and the places of worship, community centres and schools nearby. It's for anyone who wants to understand the community they live or work in.</p>
+            <p class="note">Uses official open data from data.police.uk and the Office for National Statistics, and maps from OpenStreetMap. An independent project, not affiliated with any police force.</p>
+            <a class="go" href="https://area-report-card.vercel.app" rel="noopener">View live ↗</a>
+          </div>
+          <a class="shot" href="https://area-report-card.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>area-report-card.vercel.app</span></div><img src="/img/area.webp" width="760" height="475" alt="Area Report Card showing a map of recorded crime around a London postcode" loading="lazy"></a>
+        </article>
         <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
@@ -236,16 +251,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           </div>
           <a class="shot" href="https://rail-text-triage.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>rail-text-triage.vercel.app</span></div><img src="/img/triage.webp" width="760" height="475" alt="Rail Text Triage control-room queue" loading="lazy"></a>
         </article>
-        <article class="banner">
-          <div class="txt">
-            <span class="tag dev"><i></i>In development</span>
-            <h3>Area Report Card</h3>
-            <p>Police-recorded crime data is public, but hard for most people to read. Enter any postcode in England, Wales or Northern Ireland and it turns the last twelve months into a plain report: how much crime, what kind, whether it's rising or falling, and what happened to the cases. It's for people choosing where to live, or wanting to understand their own street.</p>
-            <p class="note">Uses official open data from data.police.uk. An independent project, not affiliated with any police force.</p>
-            <a class="go" href="https://area-report-card.vercel.app" rel="noopener">View live ↗</a>
-          </div>
-          <a class="shot" href="https://area-report-card.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>area-report-card.vercel.app</span></div><img src="/img/area.webp" width="760" height="475" alt="Area Report Card showing twelve months of recorded crime for a London postcode" loading="lazy"></a>
-        </article>
+    </div>
+
+    <div class="cat"><h3>Health and recovery</h3><span>3 projects</span></div>
+    <div class="banners">
         <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
@@ -275,6 +284,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           </div>
           <a class="shot" href="https://speedi-plates.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>speedi-plates.vercel.app</span></div><img src="/img/speedi.webp" width="760" height="475" alt="Speedi Plates showing a day of meals matched to macro targets" loading="lazy"></a>
         </article>
+    </div>
+
+    <div class="cat"><h3>Home and household</h3><span>2 projects</span></div>
+    <div class="banners">
         <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
@@ -295,16 +308,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           </div>
           <a class="shot" href="https://home-energy-dashboard-saj23.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>home-energy-dashboard-saj23.vercel.app</span></div><img src="/img/energy.webp" width="760" height="475" alt="Home Energy dashboard with every figure hidden until a PIN is entered" loading="lazy"></a>
         </article>
-        <article class="banner">
-          <div class="txt">
-            <span class="tag dev"><i></i>In development</span>
-            <h3>Janazah Guide</h3>
-            <p>When someone dies, families are often left to work out the burial process alone. I've helped arrange two funerals and found nobody explains it. You enter the postcode where the person passed away, and it shows the local mosques and funeral services, the register office's urgent burial line and nearby cemeteries, then gives a step-by-step plan for the burial and for sorting out their affairs.</p>
-            <p class="note">Free, no sign-up, and nothing you type is saved.</p>
-            <a class="go" href="https://janazah-guide.vercel.app" rel="noopener">View live ↗</a>
-          </div>
-          <a class="shot" href="https://janazah-guide.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>janazah-guide.vercel.app</span></div><img src="/img/janazah.webp" width="760" height="475" alt="Janazah Guide postcode search page" loading="lazy"></a>
-        </article>
+    </div>
+
+    <a class="res" href="/emergency-kit/">
+      <div class="k">FREE RESOURCE</div>
+      <div>
+        <b>Two-week home emergency kit</b>
+        <p>The checklist I use for my own home: 72 items sorted by priority, each with a plain reason. Download it as a spreadsheet and make your own version.</p>
+      </div>
+      <div class="go2">View and download →</div>
+    </a>
+
+    <div class="cat"><h3>Faith and personal development</h3><span>2 projects</span></div>
+    <div class="banners">
         <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
@@ -318,6 +334,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <article class="banner">
           <div class="txt">
             <span class="tag dev"><i></i>In development</span>
+            <h3>Janazah Guide</h3>
+            <p>When someone dies, families are often left to work out the burial process alone. I've helped arrange two funerals and found nobody explains it. You enter the postcode where the person passed away, and it shows the local mosques and funeral services, the register office's urgent burial line and nearby cemeteries, then gives a step-by-step plan for the burial and for sorting out their affairs.</p>
+            <p class="note">Free, no sign-up, and nothing you type is saved.</p>
+            <a class="go" href="https://janazah-guide.vercel.app" rel="noopener">View live ↗</a>
+          </div>
+          <a class="shot" href="https://janazah-guide.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>janazah-guide.vercel.app</span></div><img src="/img/janazah.webp" width="760" height="475" alt="Janazah Guide postcode search page" loading="lazy"></a>
+        </article>
+    </div>
+
+    <div class="cat"><h3>Data and research</h3><span>1 project</span></div>
+    <div class="banners">
+        <article class="banner">
+          <div class="txt">
+            <span class="tag dev"><i></i>In development</span>
             <h3>Market Data Dashboard</h3>
             <p>A research dashboard that brings public financial and economic data (interest rates, market liquidity, positioning) into one daily summary, with an automated process that tests ideas against historical data. Built to practise analysing large, fast-moving data sets and to judge risk from evidence rather than headlines.</p>
             
@@ -326,15 +356,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
           <a class="shot" href="https://alt-funding-monitor.vercel.app" rel="noopener" tabindex="-1"><div class="bar"><i></i><i></i><i></i><span>alt-funding-monitor.vercel.app</span></div><img src="/img/crypto.webp" width="760" height="475" alt="Market data dashboard summary page" loading="lazy"></a>
         </article>
     </div>
-
-    <a class="res" href="/emergency-kit/">
-      <div class="k">FREE RESOURCE</div>
-      <div>
-        <b>Two-week home emergency kit</b>
-        <p>The checklist I use for my own home: 72 items sorted by priority, each with a plain reason. Download it as a spreadsheet and make your own version.</p>
-      </div>
-      <div class="go2">View and download →</div>
-    </a>
 
     <div class="prev">
       <div class="k">PREVIOUSLY<br>2022 – 2026</div>
