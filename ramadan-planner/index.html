@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramadan Shift Planner 2027: suhoor, iftar and sleep times around your shifts — Saj Naeem</title>
+<meta name="description" content="A free Ramadan 2027 planner for shift workers in the UK. Enter your shift hours for the week and get recommended times for suhoor, iftar, prayers, tarawih and sleep for your city.">
+<meta name="author" content="Saj Naeem">
+<link rel="canonical" href="https://sajnaeem.com/ramadan-planner/">
+<meta property="og:url" content="https://sajnaeem.com/ramadan-planner/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ramadan Shift Planner 2027">
+<meta property="og:description" content="Enter your shifts for the week and get suhoor, iftar, prayer and sleep times that fit around them.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: inputs in a left rail, the week's plan as a stack of day cards on the right; one column on phones. */
+:root{--bg:#f3f2f8;--surface:#ffffff;--ink:#1b1a2e;--muted:#5f5c78;--line:#dcdae8;--accent:#a34a06;--sleep:#5552cf;--work:#7b8296;--meal:#d98a1c;--pray:#0d8573;--warn:#b93a0c;--warn-bg:#fdebe3;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#11101d;--surface:#1b1a2c;--ink:#eceaf7;--muted:#a3a0bd;--line:#302e48;--accent:#f2b25c;--sleep:#8f8cf2;--work:#6d748a;--meal:#f2b25c;--pray:#3fc6b1;--warn:#ff9a70;--warn-bg:#3a1f17}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#11101d;--surface:#1b1a2c;--ink:#eceaf7;--muted:#a3a0bd;--line:#302e48;--accent:#f2b25c;--sleep:#8f8cf2;--work:#6d748a;--meal:#f2b25c;--pray:#3fc6b1;--warn:#ff9a70;--warn-bg:#3a1f17}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--body);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+input,select,button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header h1{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.back{display:inline-block;margin-bottom:14px;font-size:13.5px;color:var(--muted);text-decoration:none}.back:hover{color:var(--accent)}
+header p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:410px minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}header h1{font-size:27px}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.panel h2{font-size:17px;font-weight:700;margin-bottom:12px}
+.rail{display:flex;flex-direction:column;gap:16px}
+</style>
+<div class="wrap">
+<header>
+  <a class="back" href="/">← sajnaeem.com</a>
+  <h1>Ramadan Shift Planner</h1>
+  <p>Put in your shifts for the week. You get times for suhoor, iftar, prayers and sleep that fit around them, worked out for your city.</p>
+</header>
+
+<div class="grid">
+<div class="rail">
+
+<style>
+.shift-row{display:grid;grid-template-columns:40px minmax(0,1fr) 104px 104px;gap:6px;align-items:center;padding:5px 0}
+.shift-row label.dlabel{font-weight:600}
+.shift-row small{display:block;color:var(--muted);font-weight:400;font-size:11px;line-height:1.1}
+input[type=time]{padding:6px 4px!important}
+input[type=time],input[type=number],input[type=date],select{width:100%;min-width:0;padding:6px 8px;background:var(--bg);border:1px solid var(--line);border-radius:7px}
+input:disabled{opacity:.35}
+.weekbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field>span{font-size:12px;color:var(--muted)}
+.head-row{display:grid;grid-template-columns:40px minmax(0,1fr) 104px 104px;gap:6px;font-size:12px;color:var(--muted);padding-top:6px;border-top:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+@media (max-width:520px){.head-row span:nth-child(n+3){display:none}.head-row,.shift-row{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr)}.shift-row select{grid-column:2/4}.shift-row input[id$="start"]{grid-column:2}.shift-row{padding:8px 0}}
+.example{font-size:12.5px;color:var(--accent);margin:0 0 10px;font-weight:500}
+</style>
+<section class="panel" aria-labelledby="h-shifts">
+  <h2 id="h-shifts">Your shifts</h2>
+  <p class="example" id="example-note" hidden>These are example shifts. Replace them with yours.</p>
+  <div class="weekbar">
+    <label class="field"><span>Week of Ramadan</span>
+      <select id="week"><option value="0">Week 1 (days 1 to 7)</option><option value="1">Week 2 (days 8 to 14)</option><option value="2">Week 3 (days 15 to 21)</option><option value="3">Week 4 (days 22 to 28)</option><option value="4">Final days (29 onwards)</option></select></label>
+    <label class="field"><span>First fast</span><input type="date" id="first-fast"></label>
+  </div>
+  <div class="head-row"><span>Day</span><span>Shift</span><span>Start</span><span>End</span></div>
+  <div id="shift-rows"></div>
+  <div class="btns">
+    <button type="button" id="copy-down">Copy first day to all</button>
+    <button type="button" id="clear-week">Clear week</button>
+  </div>
+</section>
+
+<style>
+.set-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.set-grid .wide{grid-column:1/-1}
+.hint{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+</style>
+<section class="panel" aria-labelledby="h-settings">
+  <h2 id="h-settings">Location and prayer times</h2>
+  <div class="set-grid">
+    <label class="field wide"><span>City</span><select id="city"></select></label>
+    <label class="field custom-loc" hidden><span>Latitude</span><input type="number" id="lat" step="0.0001" value="51.5074"></label>
+    <label class="field custom-loc" hidden><span>Longitude</span><input type="number" id="lng" step="0.0001" value="-0.1278"></label>
+    <label class="field custom-loc wide" hidden><span>Hours ahead of UTC</span><input type="number" id="utc-offset" step="0.5" value="0"></label>
+    <label class="field wide"><span>Fajr and Isha method</span>
+      <select id="method"><option value="18,17">18° / 17° (Muslim World League)</option><option value="15,15">15° / 15° (ISNA)</option><option value="18,18">18° / 18° (Karachi)</option><option value="12,12">12° / 12°</option></select></label>
+    <label class="field"><span>Asr</span><select id="asr"><option value="1">Standard</option><option value="2">Hanafi (later)</option></select></label>
+    <label class="field"><span>Stop eating before Fajr</span><select id="buffer"><option value="0">At Fajr</option><option value="5">5 min before</option><option value="10" selected>10 min before</option><option value="15">15 min before</option></select></label>
+    <label class="field"><span>Adjust Fajr (min)</span><input type="number" id="fajr-adj" step="1" value="0"></label>
+    <label class="field"><span>Adjust Maghrib (min)</span><input type="number" id="maghrib-adj" step="1" value="3"></label>
+  </div>
+  <p class="hint">Times are calculated, so they can differ from your mosque's timetable by a few minutes. Use the adjust boxes to match it, and follow your mosque where they differ.</p>
+</section>
+
+<section class="panel" aria-labelledby="h-you">
+  <h2 id="h-you">Your routine</h2>
+  <div class="set-grid">
+    <label class="field"><span>Sleep you want</span><select id="sleep-target"><option value="360">6 hours</option><option value="390">6.5 hours</option><option value="420">7 hours</option><option value="450" selected>7.5 hours</option><option value="480">8 hours</option></select></label>
+    <label class="field"><span>Commute each way</span><select id="commute"><option value="0">None</option><option value="15">15 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">1 hour</option><option value="90">1.5 hours</option></select></label>
+    <label class="field wide"><span>Tarawih</span><select id="tarawih"><option value="0">Not planning around it</option><option value="40">Short (about 40 min)</option><option value="60" selected>About an hour</option><option value="90">Long (about 90 min)</option></select></label>
+  </div>
+</section>
+</div>
+
+<div>
+<style>
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile b{display:block;font:700 21px/1.2 var(--display)}
+.tile span{font-size:12.5px;color:var(--muted)}
+.tile.bad b{color:var(--warn)}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:16px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.k-sleep{background:var(--sleep)}.k-work{background:var(--work)}.k-meal{background:var(--meal)}.k-pray{background:var(--pray)}
+</style>
+<div class="tiles" id="tiles"></div>
+<div class="toolbar">
+  <div class="legend"><span><i class="k-sleep"></i>Sleep</span><span><i class="k-work"></i>Shift</span><span><i class="k-meal"></i>Suhoor and iftar</span><span><i class="k-pray"></i>Isha and tarawih</span><span><i style="background:none;border-bottom:3px solid var(--accent);border-radius:0;height:7px"></i>Fasting</span></div>
+  <button type="button" id="copy-plan">Copy plan as text</button>
+</div>
+
+<style>
+.days{display:flex;flex-direction:column;gap:14px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.day-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
+.day-head h3{font-size:19px;font-weight:700}
+.day-head h3 small{font:500 13px var(--body);color:var(--muted);margin-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.chip.bad{background:var(--warn-bg);border-color:var(--warn);color:var(--warn);font-weight:600}
+.pt{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:12.5px;color:var(--muted);margin:8px 0 12px}
+.pt b{color:var(--ink);font-weight:500}
+.bar{position:relative;height:22px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bar span{position:absolute;top:0;bottom:0;border-radius:3px}
+.fast{position:relative;height:3px;margin-top:3px}
+.fast span{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:2px}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px}
+.items{list-style:none;margin:12px 0 0;padding:0}
+.items li{display:grid;grid-template-columns:150px 12px minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--line);align-items:baseline}
+.items .t{font-weight:500}.items .t small{color:var(--muted)}
+.items .dot{width:10px;height:10px;border-radius:3px;align-self:center}
+.items .what b{font-weight:600}
+.items .what em{font-style:normal;color:var(--muted);font-size:13px;margin-left:6px}
+.items .note{display:block;color:var(--muted);font-size:13.5px}
+.items .note.alert{color:var(--warn)}
+@media (max-width:520px){.items li{grid-template-columns:112px 10px minmax(0,1fr);gap:8px}}
+footer{margin-top:22px;font-size:13px;color:var(--muted);max-width:70ch}
+</style>
+<div class="days" id="days"></div>
+<footer>
+  <p>Ramadan 1448 is expected to start on Monday 8 February 2027 and end on 8 or 9 March, depending on the moon sighting. Change the first fast above if your community starts a day later.</p>
+  <p>A personal project by <a href="/" style="color:inherit">Saj Naeem</a>. Your shifts and settings stay in your own browser.</p>
+  <p>Sleep suggestions are general guidance for healthy adults. If you have a health condition or do safety-critical work on little sleep, speak to your doctor or employer about fasting on shift.</p>
+</footer>
+</div>
+</div>
+</div>
+
+<script>
+// ---------- prayer time maths (standard solar-angle method) ----------
+const RAD = Math.PI / 180;
+const dsin = d => Math.sin(d * RAD), dcos = d => Math.cos(d * RAD), dtan = d => Math.tan(d * RAD);
+const dasin = x => Math.asin(x) / RAD, dacos = x => Math.acos(x) / RAD;
+const datan2 = (y, x) => Math.atan2(y, x) / RAD, dacot = x => Math.atan(1 / x) / RAD;
+const fix = (a, b) => { a = a - b * Math.floor(a / b); return a < 0 ? a + b : a; };
+
+function julian(y, m, d) {
+  if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+}
+function sunPos(jd) {
+  const D = jd - 2451545.0;
+  const g = fix(357.529 + 0.98560028 * D, 360), q = fix(280.459 + 0.98564736 * D, 360);
+  const L = fix(q + 1.915 * dsin(g) + 0.020 * dsin(2 * g), 360);
+  const e = 23.439 - 0.00000036 * D;
+  const RA = fix(datan2(dcos(e) * dsin(L), dcos(L)) / 15, 24);
+  return { decl: dasin(dsin(e) * dsin(L)), eqt: q / 15 - RA };
+}
+// Returns times in UTC hours for the given calendar date and place.
+function prayerTimes(y, m, d, lat, lng, o) {
+  const jd = julian(y, m, d) - lng / (15 * 24);
+  const mid = t => fix(12 - sunPos(jd + t).eqt, 24);
+  const sat = (angle, t, ccw) => {
+    const decl = sunPos(jd + t).decl, noon = mid(t);
+    const x = (-dsin(angle) - dsin(decl) * dsin(lat)) / (dcos(decl) * dcos(lat));
+    const T = dacos(Math.max(-1, Math.min(1, x))) / 15;
+    return noon + (ccw ? -T : T);
+  };
+  const asr = (f, t) => {
+    const decl = sunPos(jd + t).decl;
+    return sat(-dacot(f + dtan(Math.abs(lat - decl))), t);
+  };
+  let t = { fajr: 5, sunrise: 6, dhuhr: 12, asr: 13, sunset: 18, isha: 18 };
+  for (let k = 0; k < 2; k++) {
+    t = {
+      fajr: sat(o.fajrAngle, t.fajr / 24, true),
+      sunrise: sat(0.833, t.sunrise / 24, true),
+      dhuhr: mid(t.dhuhr / 24),
+      asr: asr(o.asrFactor, t.asr / 24),
+      sunset: sat(0.833, t.sunset / 24),
+      isha: sat(o.ishaAngle, t.isha / 24)
+    };
+  }
+  const out = {};
+  for (const k in t) out[k] = t[k] - lng / 15;
+  return out;
+}
+function tzOffset(tz, dd) {
+  const dt = new Date(Date.UTC(dd.y, dd.m - 1, dd.d, 12));
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(dt);
+  const h = +p.find(x => x.type === 'hour').value, mi = +p.find(x => x.type === 'minute').value;
+  return h * 60 + mi - 720;
+}
+
+// ---------- planner ----------
+const hm = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
+const SUHOOR_LEN = 40, IFTAR_LEN = 45, WIND_DOWN = 15, FAJR_LEN = 15, ISHA_LEN = 15;
+
+function buildPlan(cfg, shifts, start) {
+  const D = i => {
+    const dt = new Date(Date.UTC(start.y, start.m - 1, start.d + i));
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate(), dow: dt.getUTCDay() };
+  };
+  const P = {};
+  for (let i = -1; i <= 7; i++) {
+    const dd = D(i), off = cfg.tz ? tzOffset(cfg.tz, dd) : Math.round(cfg.utcOffset * 60);
+    const t = prayerTimes(dd.y, dd.m, dd.d, cfg.lat, cfg.lng, cfg);
+    const abs = h => i * 1440 + h * 60 + off;
+    P[i] = {
+      fajr: Math.floor(abs(t.fajr)) + cfg.fajrAdj, sunrise: Math.round(abs(t.sunrise)),
+      dhuhr: Math.ceil(abs(t.dhuhr)) + 2, asr: Math.round(abs(t.asr)),
+      maghrib: Math.ceil(abs(t.sunset)) + cfg.maghribAdj, isha: Math.round(abs(t.isha))
+    };
+  }
+  const work = [];
+  shifts.forEach((s, i) => {
+    if (!s.on) return;
+    let a = i * 1440 + hm(s.start), b = i * 1440 + hm(s.end);
+    if (b <= a) b += 1440;
+    work.push({ s: a, e: b, ps: a - cfg.commute - cfg.prep, pe: b + cfg.commute });
+  });
+  const inWork = t => work.find(w => t >= w.s && t < w.e);
+  const inPad = t => work.find(w => t >= w.ps && t < w.pe);
+
+  const ev = [], busy = work.map(w => ({ s: w.ps, e: w.pe }));
+  const suhoorStart = {};
+  work.forEach(w => ev.push({
+    s: w.s, e: w.e, kind: 'work', title: 'Shift',
+    note: cfg.commute ? `Leave by ${clock(w.s - cfg.commute)}. Home around ${clock(w.pe)}.` : ''
+  }));
+
+  for (let i = -1; i <= 7; i++) {
+    const mg = P[i].maghrib, is = P[i].isha;
+    // iftar
+    const w = inWork(mg), p = inPad(mg);
+    busy.push({ s: mg, e: mg + IFTAR_LEN });
+    ev.push({
+      s: mg, e: mg + IFTAR_LEN, kind: 'meal', title: 'Iftar',
+      note: w ? `On shift. Break your fast with dates and water, pray Maghrib on a break, and eat a full meal when you can (home around ${clock(w.pe)}).`
+        : p ? 'Travelling. Carry dates and water to break your fast on the way, then eat at home.'
+          : 'Break your fast, pray Maghrib, then eat.'
+    });
+    // isha + tarawih
+    if (inPad(is)) {
+      ev.push({ s: is, kind: 'pray', title: 'Isha', note: 'On shift. Pray on a break.' + (cfg.tarawih ? ' Tarawih at home afterwards if you have the energy.' : '') });
+    } else {
+      let e = is + ISHA_LEN + cfg.tarawih;
+      const nxt = work.find(x => x.ps > is && x.ps < e);
+      if (nxt) e = nxt.ps;
+      busy.push({ s: is, e });
+      ev.push({ s: is, e, kind: 'pray', title: cfg.tarawih ? 'Isha and tarawih' : 'Isha', note: nxt && cfg.tarawih ? 'Cut short by your shift.' : '' });
+    }
+    // suhoor + fajr of the same calendar day (i >= 0)
+    if (i < 0) continue;
+    const fj = P[i].fajr, se = fj - cfg.buffer, ss = se - SUHOOR_LEN;
+    const ow = work.find(x => x.ps < fj + FAJR_LEN && x.pe > ss);
+    if (!ow) {
+      suhoorStart[i] = ss;
+      busy.push({ s: ss, e: fj + FAJR_LEN });
+      ev.push({ s: ss, e: se, kind: 'meal', title: 'Wake and eat suhoor', note: `Stop eating and drinking by ${clock(se)}.` });
+      ev.push({ s: fj, kind: 'pray', title: 'Fajr', note: '' });
+    } else if (ow.ps > ss) {
+      const e2 = Math.min(se, ow.ps), s2 = e2 - SUHOOR_LEN;
+      suhoorStart[i] = s2;
+      busy.push({ s: s2, e: e2 });
+      ev.push({ s: s2, e: e2, kind: 'meal', title: 'Wake and eat suhoor', note: `Eat before you leave. You can keep sipping water until ${clock(se)}.` });
+      ev.push({ s: fj, kind: 'pray', title: 'Fajr', note: 'Pray at work or on the way once it comes in.' });
+    } else {
+      ev.push({ s: Math.max(ss, ow.s), e: se, kind: 'meal', title: 'Suhoor at work', note: `Pack it. Eat on a break and stop by ${clock(se)}.` });
+      ev.push({ s: fj, kind: 'pray', title: 'Fajr', note: inWork(fj) ? 'Pray on a break.' : '' });
+    }
+  }
+
+  // sleep: one allocation per Maghrib-to-Maghrib window
+  const sleepMin = {};
+  for (let i = 0; i <= 7; i++) {
+    const W0 = P[i - 1].maghrib, W1 = P[i].maghrib;
+    const bs = busy.map(b => ({ s: Math.max(b.s, W0), e: Math.min(b.e, W1) })).filter(b => b.e > b.s).sort((a, b) => a.s - b.s);
+    const gaps = []; let cur = W0;
+    for (const b of bs) { if (b.s > cur) gaps.push({ s: cur, e: b.s }); cur = Math.max(cur, b.e); }
+    if (cur < W1) gaps.push({ s: cur, e: W1 });
+    const usable = gaps.filter(g => g.e - g.s >= 45);
+    const pre = usable.find(g => g.e === suhoorStart[i] && g.e - g.s >= 90);
+    const order = (pre ? [pre] : []).concat(usable.filter(g => g !== pre).sort((a, b) => (b.e - b.s) - (a.e - a.s)));
+    let need = cfg.sleepTarget, blocks = [];
+    for (const g of order) {
+      if (need < 20 || blocks.length >= 3) break;
+      const take = Math.min(need, g.e - g.s - WIND_DOWN);
+      if (take < 20) continue;
+      blocks.push(g === pre ? { s: g.e - take, e: g.e } : { s: g.s + WIND_DOWN, e: g.s + WIND_DOWN + take });
+      need -= take;
+    }
+    const longest = Math.max(0, ...blocks.map(b => b.e - b.s));
+    sleepMin[i] = blocks.reduce((a, b) => a + b.e - b.s, 0);
+    for (const b of blocks) {
+      const len = b.e - b.s;
+      let note = '';
+      if (b.s <= P[i].dhuhr && b.e >= P[i].asr) note = `This covers all of Dhuhr. Set an alarm to pray before ${clock(P[i].asr)}.`;
+      ev.push({ s: b.s, e: b.e, kind: 'sleep', title: len === longest ? 'Sleep' : len <= 45 ? 'Nap' : 'Second sleep', note });
+    }
+  }
+
+  const days = [];
+  for (let i = 0; i <= 6; i++) {
+    const a = i * 1440, b = a + 1440;
+    const items = ev.filter(x => x.s >= a && x.s < b).sort((x, y) => x.s - y.s);
+    const carry = ev.find(x => x.kind === 'sleep' && x.s < a && x.e > a);
+    if (carry) items.unshift({ s: a, e: carry.e, kind: 'sleep', title: 'Asleep', carry: true, from: carry.s, note: '' });
+    const segs = ev.filter(x => x.e && x.e > a && x.s < b).map(x => ({ kind: x.kind, s: Math.max(x.s, a) - a, e: Math.min(x.e, b) - a }));
+    days.push({ i, date: D(i), pt: P[i], items, segs, sleepMin: sleepMin[i], fastMin: P[i].maghrib - P[i].fajr });
+  }
+  return days;
+}
+function clock(t) { t = ((t % 1440) + 1440) % 1440; return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }
+
+
+</script>
+<script>
+const CITIES=[['London',51.5074,-0.1278],['Birmingham',52.4862,-1.8904],['Manchester',53.4808,-2.2426],['Leeds',53.8008,-1.5491],['Bradford',53.796,-1.7594],['Leicester',52.6369,-1.1398],['Glasgow',55.8642,-4.2518],['Edinburgh',55.9533,-3.1883],['Cardiff',51.4816,-3.1791],['Luton',51.8787,-0.42],['Sheffield',53.3811,-1.4701],['Newcastle',54.9783,-1.6178],['Belfast',54.5973,-5.9301],['Bristol',51.4545,-2.5879],['Nottingham',52.9548,-1.1581],['Blackburn',53.748,-2.482]];
+const PRESETS={off:null,early:['07:00','15:00'],day:['09:00','17:00'],late:['14:00','22:00'],night:['22:00','07:00']};
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const KEY='ramadan-shift-planner-v1';
+const $=id=>document.getElementById(id);
+const SETTING_IDS=['city','lat','lng','utc-offset','method','asr','buffer','fajr-adj','maghrib-adj','sleep-target','commute','tarawih','first-fast','week'];
+const EXAMPLE=[['early'],['early'],['late'],['late'],['night'],['night'],['off']].map(([p])=>({pat:p,start:(PRESETS[p]||['09:00'])[0],end:(PRESETS[p]||[0,'17:00'])[1]}));
+const blank=()=>Array.from({length:7},()=>({pat:'off',start:'09:00',end:'17:00'}));
+
+let state={settings:{},weeks:{},touched:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.weeks)state=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+
+// build static controls
+$('city').innerHTML=CITIES.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')+'<option value="custom">Other (enter coordinates)</option>';
+$('first-fast').value='2027-02-08';
+for(const id of SETTING_IDS)if(state.settings[id]!=null)$(id).value=state.settings[id];
+
+function weekStart(){
+  const v=$('first-fast').value||'2027-02-08';const [y,m,d]=v.split('-').map(Number);
+  const dt=new Date(Date.UTC(y,m-1,d+7*(+$('week').value)));
+  return {y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate()};
+}
+const weekKey=()=>{const s=weekStart();return `${s.y}-${s.m}-${s.d}`};
+function weekShifts(){
+  const k=weekKey();
+  if(!state.weeks[k])state.weeks[k]=state.touched?blank():JSON.parse(JSON.stringify(EXAMPLE));
+  return state.weeks[k];
+}
+function label(dd){return `${DOW[dd.dow]} ${dd.d} ${MON[dd.m-1]}`}
+function dayDate(i){const s=weekStart();const dt=new Date(Date.UTC(s.y,s.m-1,s.d+i));return {y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate(),dow:dt.getUTCDay()}}
+
+function renderShiftRows(){
+  const sh=weekShifts();
+  $('example-note').hidden=state.touched;
+  $('shift-rows').innerHTML=sh.map((s,i)=>{const dd=dayDate(i);return `<div class="shift-row">
+    <label class="dlabel" for="sh-${i}-pat">${DOW[dd.dow]}<small>${dd.d} ${MON[dd.m-1]}</small></label>
+    <select id="sh-${i}-pat" data-i="${i}" data-f="pat" aria-label="${label(dd)} shift">
+      <option value="off">Day off</option><option value="early">Early</option><option value="day">Day</option><option value="late">Late</option><option value="night">Night</option><option value="custom">Custom</option></select>
+    <input type="time" id="sh-${i}-start" data-i="${i}" data-f="start" value="${s.start}" aria-label="${label(dd)} start" ${s.pat==='off'?'disabled':''}>
+    <input type="time" id="sh-${i}-end" data-i="${i}" data-f="end" value="${s.end}" aria-label="${label(dd)} end" ${s.pat==='off'?'disabled':''}>
+  </div>`}).join('');
+  sh.forEach((s,i)=>$(`sh-${i}-pat`).value=s.pat);
+}
+$('shift-rows').addEventListener('change',e=>{
+  const el=e.target,i=+el.dataset.i,f=el.dataset.f;if(!f)return;
+  const s=weekShifts()[i];state.touched=true;
+  if(f==='pat'){s.pat=el.value;if(PRESETS[s.pat]){[s.start,s.end]=PRESETS[s.pat]}}
+  else if(el.value){s[f]=el.value;s.pat='custom'}
+  save();renderShiftRows();render();
+});
+$('copy-down').addEventListener('click',()=>{const sh=weekShifts();for(let i=1;i<7;i++)sh[i]={...sh[0]};state.touched=true;save();renderShiftRows();render()});
+$('clear-week').addEventListener('click',()=>{state.touched=true;state.weeks[weekKey()]=blank();save();renderShiftRows();render()});
+for(const id of SETTING_IDS)$(id).addEventListener('change',()=>{state.settings[id]=$(id).value;save();if(id==='week'||id==='first-fast')renderShiftRows();render()});
+
+function readCfg(){
+  const c=$('city').value,custom=c==='custom';
+  document.querySelectorAll('.custom-loc').forEach(el=>el.hidden=!custom);
+  const [fa,ia]=$('method').value.split(',').map(Number);
+  const num=(id,d)=>{const v=parseFloat($(id).value);return isFinite(v)?v:d};
+  return {
+    lat:custom?Math.max(-65,Math.min(65,num('lat',51.5))):CITIES[c][1],lng:custom?num('lng',0):CITIES[c][2],
+    tz:custom?null:'Europe/London',utcOffset:num('utc-offset',0),
+    fajrAngle:fa,ishaAngle:ia,asrFactor:+$('asr').value,fajrAdj:Math.round(num('fajr-adj',0)),maghribAdj:Math.round(num('maghrib-adj',0)),
+    buffer:+$('buffer').value,commute:+$('commute').value,prep:30,tarawih:+$('tarawih').value,sleepTarget:+$('sleep-target').value
+  };
+}
+const dur=m=>`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let lastPlan=[];
+
+function itemTime(x,i){
+  if(x.carry)return `until ${clock(x.e)}`;
+  if(!x.e)return clock(x.s);
+  const next=Math.floor(x.e/1440)>i&&x.e%1440!==0;
+  return `${clock(x.s)} to ${clock(x.e)}${next?' <small>'+DOW[dayDate(i+1).dow]+'</small>':''}`;
+}
+function render(){
+  const cfg=readCfg(),sh=weekShifts();
+  const shifts=sh.map(s=>({on:s.pat!=='off'&&s.start!==s.end,start:s.start,end:s.end}));
+  const days=lastPlan=buildPlan(cfg,shifts,weekStart());
+  const first=(+$('week').value)*7;
+  const sleeps=days.map(d=>d.sleepMin),avg=Math.round(sleeps.reduce((a,b)=>a+b,0)/7),min=Math.min(...sleeps),worst=days[sleeps.indexOf(min)];
+  const fasts=days.map(d=>d.fastMin);
+  const short=m=>m<cfg.sleepTarget-60;
+  $('tiles').innerHTML=`<div class="tile"><b>${dur(Math.min(...fasts))} to ${dur(Math.max(...fasts))}</b><span>Length of the fast this week</span></div>
+    <div class="tile ${short(avg)?'bad':''}"><b>${dur(avg)}</b><span>Average sleep you can fit in a day</span></div>
+    <div class="tile ${short(min)?'bad':''}"><b>${dur(min)}</b><span>Tightest day for sleep: ${label(worst.date)}</span></div>`;
+  $('days').innerHTML=days.map(d=>{
+    const n=first+d.i+1,p=d.pt,c=t=>clock(t);
+    const tag=n>30?'After Ramadan (expected)':n===30?'Day 30, if the month runs to 30':'Day '+n;
+    const pct=v=>(v/14.4).toFixed(2)+'%';
+    const segs=d.segs.map(s=>`<span class="k-${s.kind}" style="left:${pct(s.s)};width:${pct(Math.max(s.e-s.s,6))}"></span>`).join('');
+    const f0=p.fajr-d.i*1440,f1=p.maghrib-d.i*1440;
+    return `<article class="day">
+      <div class="day-head"><h3>${label(d.date)}<small>${tag}</small></h3>
+        <div class="chips"><span class="chip">Fast ${dur(d.fastMin)}</span><span class="chip ${short(d.sleepMin)?'bad':''}">${short(d.sleepMin)?'Short on sleep: ':'Sleep '}${dur(d.sleepMin)}</span></div></div>
+      <div class="pt"><span>Fajr <b>${c(p.fajr)}</b></span><span>Sunrise <b>${c(p.sunrise)}</b></span><span>Dhuhr <b>${c(p.dhuhr)}</b></span><span>Asr <b>${c(p.asr)}</b></span><span>Maghrib <b>${c(p.maghrib)}</b></span><span>Isha <b>${c(p.isha)}</b></span></div>
+      <div class="bar" role="img" aria-label="24 hour view of ${label(d.date)}">${segs}</div>
+      <div class="fast"><span style="left:${pct(f0)};width:${pct(f1-f0)}"></span></div>
+      <div class="ticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+      <ul class="items">${d.items.map(x=>`<li><span class="t">${itemTime(x,d.i)}</span><span class="dot k-${x.kind}"></span><span class="what"><b>${x.title}</b>${x.e&&!x.carry&&(x.kind==='sleep'||x.kind==='work')?`<em>${dur(x.e-x.s)}</em>`:''}${x.note?`<span class="note ${x.kind==='sleep'?'alert':''}">${esc(x.note)}</span>`:''}</span></li>`).join('')}</ul>
+    </article>`}).join('');
+}
+$('copy-plan').addEventListener('click',()=>{
+  const txt=lastPlan.map(d=>`${label(d.date)} (fast ${dur(d.fastMin)}, sleep ${dur(d.sleepMin)})\n`+d.items.map(x=>`  ${x.carry?'until '+clock(x.e):clock(x.s)+(x.e?' to '+clock(x.e):'')}  ${x.title}${x.note?' - '+x.note:''}`).join('\n')).join('\n\n');
+  const b=$('copy-plan');
+  navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy plan as text',1500)}).catch(()=>{b.textContent='Copy not allowed here';setTimeout(()=>b.textContent='Copy plan as text',2000)});
+});
+renderShiftRows();render();
+</script>
+</body>
+</html>
