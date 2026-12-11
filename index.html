@@ -324,7 +324,7 @@ nav ul a{text-decoration:none;color:var(--muted);transition:color .15s}
 nav ul a:hover{color:var(--ink)}
 
 /* hero + stats side by side */
-.hero{padding-top:72px;padding-bottom:56px;display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:end}
+.hero{padding-top:72px;padding-bottom:56px;display:grid;grid-template-columns:minmax(0,680px);gap:56px;align-items:end}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:5px 13px;margin-bottom:24px}
 .status i{width:7px;height:7px;border-radius:50%;background:var(--green);display:block}
 h1{font-weight:700;font-size:clamp(44px,7vw,72px);line-height:1;letter-spacing:-.045em}
@@ -469,8 +469,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     <ul>
       <li><a href="#projects">Projects</a></li>
       <li><a href="/emergency-kit/">Emergency kit</a></li>
-      <li><a href="#thinking">How I think</a></li>
-      <li><a href="#work">Work</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -487,12 +485,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       <a class="btn solid" href="#projects">See what I'm building</a>
       <a class="btn" href="#contact">Get in touch</a>
     </div>
-  </div>
-  <div class="stats">
-    <div class="stat"><div class="n">40</div><div class="l">people in the division I co-led</div></div>
-    <div class="stat"><div class="n">10+ yrs</div><div class="l">leading teams and making decisions from data</div></div>
-    <div class="stat"><div class="n">BSc</div><div class="l">Psychology, Nottingham Trent University</div></div>
-    <div class="stat"><div class="n">10</div><div class="l">AI tools built</div></div>
   </div>
 </header>
 
@@ -672,49 +664,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
   </div>
 </section>
 
-<section id="thinking">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="label">02 — How I think</div><h2>Systems over hope.</h2></div>
-      <p>My degree is in psychology. My work has taught me to look at what people actually do, not what we assume, and to decide from evidence.</p>
-    </div>
-    <div class="principles">
-      <div class="p"><h3>Start from the person affected.</h3><p>Every tool I build begins with a real problem someone faces, not with the technology.</p></div>
-      <div class="p"><h3>Decide from evidence.</h3><p>Every idea is a hypothesis. I test it, and drop it if the evidence says so.</p></div>
-      <div class="p"><h3>Own the outcome.</h3><p>When something goes wrong, I say so, fix it and learn from it.</p></div>
-      <div class="p"><h3>Clear roles, clear priorities.</h3><p>I brought in a structured way of working across a 40-person division, so everyone knew what they owned.</p></div>
-      <div class="p"><h3>AI assists, people decide.</h3><p>AI can draft and sort. A person checks and stays accountable for anything that matters.</p></div>
-      <div class="p"><h3>Do the job before designing it.</h3><p>You can only build a good system for work you understand first-hand.</p></div>
-    </div>
-    <div class="intj">
-      <div class="big">INTJ<small>THE ARCHITECT</small></div>
-      <p><strong>I'm methodical and calm under pressure, and I think in systems.</strong> I'm straightforward, I'd rather get it right than be agreed with, and I change my mind when the evidence does.</p>
-    </div>
-  </div>
-</section>
-
-<section id="work">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="label">03 — Work</div><h2>The path so far.</h2></div>
-      <p>Ten years of leading teams, managing risk and taking responsibility for results.</p>
-    </div>
-    <div class="role"><div class="when">2022 – 2026</div><div><h3>Founder &amp; Director <span>· SALIENTS®</span></h3><p>Built and ran a company end to end: product safety, regulation, finances and a small team. Closed in 2026.</p></div></div>
-    <div class="role"><div class="when">2019 – 2022</div><div><h3>Co-Head of E-Commerce <span>· MaryRuth's Organics</span></h3><p>Co-led a 40-person division through rapid growth, introducing clear priorities, weekly measures and accountability.</p></div></div>
-    <div class="role"><div class="when">2017 – 2019</div><div><h3>E-Commerce Digital Marketing Manager <span>· MPL Home</span></h3><p>Managed digital marketing across the UK, US and Europe as the business grew more than tenfold.</p></div></div>
-    <div class="earlier"><b>Earlier:</b> SEO Analyst at IPG Mediabrands (Johnson &amp; Johnson, GoPro, SKF) · founded Drone Boutique (£80k turnover) · E-Commerce Specialist at ZOOFashions.com</div>
-    <div class="meta">
-      <span class="s">BSc Psychology · Nottingham Trent, 2014</span>
-      <span class="s">Dip. Digital Marketing · The IDM, 2016</span>
-      <span>Team leadership</span><span>Data analysis</span><span>Risk and prioritisation</span><span>Responsible AI</span><span>Regulatory compliance</span>
-    </div>
-  </div>
-</section>
-
 <section id="contact">
   <div class="wrap split">
     <div>
-      <div class="label">04 — Off the clock</div>
+      <div class="label">02 — Off the clock</div>
       <div class="hobbies" style="margin-top:14px">
         <div class="hob"><h3>Weightlifting</h3><p>Same gym for 12+ years. Front squats, deadlifts, weighted pull-ups.</p></div>
         <div class="hob"><h3>Boxing</h3><p>The best lesson I know in staying calm under pressure.</p></div>
@@ -723,7 +676,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
       </div>
     </div>
     <div class="contact">
-      <div class="label">05 — Contact</div>
+      <div class="label">03 — Contact</div>
       <p class="big" style="margin-top:14px">Happy to talk about public service, practical uses of AI, or work that genuinely helps people.</p>
       <a class="mail" href="mailto:sajawal_naeem@hotmail.com">sajawal_naeem@hotmail.com</a>
       <div class="loc">Ilford, East London · UK</div>
