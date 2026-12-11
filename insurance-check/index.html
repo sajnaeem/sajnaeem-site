@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Insurance Check: find gaps in your UK home insurance before you need to claim — Saj Naeem</title>
+<meta name="description" content="A free tool for UK homeowners. Upload your home insurance policy, answer a few questions about your house, and see where your cover might fall short: rebuild cost, empty-home rules, valuables, locks and the details your insurer has on record. Your policy never leaves your browser.">
+<meta name="author" content="Saj Naeem">
+<link rel="canonical" href="https://sajnaeem.com/insurance-check/">
+<meta property="og:url" content="https://sajnaeem.com/insurance-check/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Home Insurance Check">
+<meta property="og:description" content="Upload your home insurance policy, answer a few questions about your house, and see where your cover might fall short. Nothing is uploaded.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:site_name" content="Saj Naeem">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://sajnaeem.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Home Insurance Check","url":"https://sajnaeem.com/insurance-check/","description":"Checks a UK home insurance policy against the home it covers and flags gaps such as underinsurance, empty-home limits, valuables limits and mismatched details.","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","creator":{"@id":"https://sajnaeem.com/#person"},"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f3;--surface:#ffffff;--ink:#17211e;--muted:#5a6862;--line:#d8dfdc;--accent:#0f6b5c;--accent-ink:#ffffff;
+--red:#b42318;--red-bg:#fdecea;--amber:#9a5a05;--amber-bg:#fdf3e2;--green:#1d7a46;--green-bg:#e6f4ec;--info:#3d5a80;--info-bg:#e9eef6;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1513;--surface:#18201d;--ink:#e7eeeb;--muted:#9fb0a9;--line:#2c3834;--accent:#4cc3a8;--accent-ink:#0f1513;
+--red:#ff8a7a;--red-bg:#3a1a17;--amber:#f2b35c;--amber-bg:#33260f;--green:#6fd49a;--green-bg:#14301f;--info:#9db8e0;--info-bg:#1a2433}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--body);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+input,select,button,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 70px}
+.back{display:inline-block;margin-bottom:14px;font-size:13.5px;color:var(--muted);text-decoration:none}.back:hover{color:var(--accent)}
+header h1{font-size:36px;font-weight:700;letter-spacing:-.02em}
+header .lede{margin:8px 0 0;color:var(--muted);max-width:64ch;font-size:16px}
+.private{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:10px 14px;border-radius:10px;background:var(--green-bg);color:var(--ink);font-size:14px;max-width:64ch}
+.private svg{flex:none;margin-top:2px;color:var(--green)}
+.why{margin-top:18px;border-left:3px solid var(--accent);padding:2px 0 2px 14px;color:var(--muted);font-size:14px;max-width:64ch}
+.why b{color:var(--ink)}
+@media (max-width:600px){header h1{font-size:28px}}
+
+.step{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.step>h2{font-size:21px;font-weight:700;display:flex;align-items:center;gap:10px}
+.step>h2 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:14px;font-family:var(--body);font-weight:600;flex:none}
+.step>.sub{margin:6px 0 16px;color:var(--muted);max-width:66ch}
+
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:28px 18px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.drop b{display:block;font-size:16px}
+.drop span{color:var(--muted);font-size:13.5px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.alt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.alt .or{color:var(--muted);font-size:13px;margin-right:2px}
+button{padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600;padding:10px 18px}
+button.link{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;font-weight:500}
+details.paste{margin-top:12px}
+details.paste summary{cursor:pointer;color:var(--muted);font-size:13.5px}
+textarea{width:100%;min-height:140px;margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);resize:vertical;font-size:13px}
+.status{margin-top:12px;font-size:14px;min-height:1.4em}
+.status.err{color:var(--red)}
+.files{margin:10px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--muted)}
+
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-family:var(--display);font-weight:700;font-size:16px;padding:0;margin-bottom:8px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:4px 14px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.f:first-of-type{border-top:0}
+.f>label,.f>.lab{font-weight:500}
+.f .hint{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin-top:-2px}
+.f .src{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin-top:2px}
+.f .src q{quotes:"“" "”";font-style:italic}
+.f .src mark{background:color-mix(in srgb,var(--accent) 22%,transparent);color:inherit;padding:0 2px;border-radius:3px}
+.f .src.miss{color:var(--amber)}
+.inp{width:100%;min-width:0;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.money{position:relative}.money::before{content:"£";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}.money .inp{padding-left:22px}
+.f.found .inp{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+@media (max-width:600px){.f{grid-template-columns:minmax(0,1fr)}}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px;grid-column:1/-1}
+.checks label{display:flex;gap:6px;align-items:center;font-weight:400;font-size:14px}
+.next{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.next .msg{color:var(--muted);font-size:13px;margin-right:auto}
+
+.calc{grid-column:1/-1;margin-top:4px}
+.calc summary{cursor:pointer;font-size:13.5px;color:var(--accent)}
+.calc .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 12px;margin-top:10px}
+.calc .grid label{display:flex;flex-direction:column;font-size:12.5px;color:var(--muted);gap:3px}
+.calc .tot{margin-top:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.items{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 130px 150px 34px;gap:8px}
+.item button{padding:0;font-size:18px;line-height:1}
+@media (max-width:600px){.item{grid-template-columns:minmax(0,1fr) 110px 34px}.item select{grid-column:1/3}}
+
+#report .summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 18px}
+#report .summary div{border-radius:10px;padding:10px 12px;font-size:13px}
+#report .summary b{display:block;font-family:var(--display);font-size:26px;line-height:1.1}
+.s-red{background:var(--red-bg);color:var(--red)}.s-amber{background:var(--amber-bg);color:var(--amber)}.s-green{background:var(--green-bg);color:var(--green)}.s-info{background:var(--info-bg);color:var(--info)}
+@media (max-width:600px){#report .summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.verdict{font-size:16px;margin:0 0 16px;max-width:66ch}
+.card{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:14px 16px;margin-bottom:10px;background:var(--surface)}
+.card.red{--c:var(--red)}.card.amber{--c:var(--amber)}.card.green{--c:var(--green)}.card.info{--c:var(--info)}
+.card .lvl{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.card h3{font-size:17px;margin:2px 0 6px}
+.card p{margin:0 0 6px}
+.card .do{margin:8px 0 0;padding:8px 12px;border-radius:8px;background:var(--bg);font-size:14px}
+.card .do b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.card.green p{margin:0}
+.group-h{font-size:14px;color:var(--muted);margin:20px 0 8px;font-family:var(--body);font-weight:600}
+.asks{margin:0;padding-left:20px}
+.asks li{margin-bottom:6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+footer{margin-top:28px;font-size:13px;color:var(--muted);max-width:70ch}
+@media print{.noprint,header .private,.why,#s1,#s2,#s3{display:none!important}body{background:#fff}.step{border:0;padding:0}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="/">← sajnaeem.com</a>
+  <h1>Home Insurance Check</h1>
+  <p class="lede">Most people never read their home insurance until they need it. Upload your policy, answer some questions about your house, and see where your cover might not match your home.</p>
+  <div class="private">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    <span>Your policy is read inside your own browser. It is not uploaded, saved or sent anywhere, and nothing is kept when you close this page.</span>
+  </div>
+  <p class="why"><b>Why this exists.</b> A family's house burned down two months after they took out cover. The insurer refused the whole claim, around £460,000, because the form said five bedrooms when the house had seven. Insurers can cut or refuse claims when the sum insured is too low, the home has been empty too long, or the details they hold are wrong. Most of these problems can be found and fixed with one phone call, before anything goes wrong.</p>
+</header>
+
+<!-- STEP 1 -->
+<section class="step" id="s1" aria-labelledby="h1s">
+  <h2 id="h1s"><span class="n">1</span>Add your policy</h2>
+  <p class="sub">Add your policy schedule (the page or two with your limits and details) and, if you have it, the full policy wording. Insurers usually email these as PDFs, or you can download them from your online account.</p>
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept="application/pdf,.pdf" multiple>
+    <b>Choose PDF files or drop them here</b>
+    <span>You can add more than one file</span>
+  </label>
+  <ul class="files" id="files"></ul>
+  <details class="paste">
+    <summary>Policy not a PDF? Paste the text instead</summary>
+    <textarea id="pasted" placeholder="Copy the text of your schedule and policy wording and paste it here"></textarea>
+    <div class="alt"><button type="button" id="readPaste">Read this text</button></div>
+  </details>
+  <div class="alt">
+    <span class="or">No policy to hand?</span>
+    <button type="button" id="sample">Try it with a sample policy</button>
+    <button type="button" id="manual">Enter the details myself</button>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+</section>
+
+<!-- STEP 2 -->
+<section class="step" id="s2" aria-labelledby="h2s" hidden>
+  <h2 id="h2s"><span class="n">2</span>Check what we found</h2>
+  <p class="sub" id="s2sub">These are the parts of the policy that matter most if you need to claim. Check each one against your schedule and correct anything that looks wrong. Leave a box blank if you can't find it.</p>
+  <form id="policyForm" novalidate></form>
+  <div class="next"><span class="msg" id="foundMsg"></span><button type="button" class="primary" id="to3">Next: about your home</button></div>
+</section>
+
+<!-- STEP 3 -->
+<section class="step" id="s3" aria-labelledby="h3s" hidden>
+  <h2 id="h3s"><span class="n">3</span>About your home</h2>
+  <p class="sub">Answer as things are today, not as they were when you bought the policy. That gap is where most problems hide.</p>
+  <form id="homeForm" novalidate></form>
+  <div class="next"><button type="button" class="primary" id="to4">Check my cover</button></div>
+</section>
+
+<!-- STEP 4 -->
+<section class="step" id="s4" aria-labelledby="h4s" hidden>
+  <h2 id="h4s"><span class="n">4</span>Your results</h2>
+  <div id="report"></div>
+</section>
+
+<footer>
+  <p>A personal project by <a href="/" style="color:inherit">Saj Naeem</a>. I'm not an insurance broker or financial adviser, and this isn't advice. It's a checklist that reads your documents for common problems so you know what to ask. Your insurer's documents and your own conversation with them are what count. For complex homes, an FCA-regulated broker can help, and if a claim is refused unfairly you can complain to the insurer and then the <a href="https://www.financial-ombudsman.org.uk/" style="color:inherit" rel="noopener">Financial Ombudsman Service</a> for free.</p>
+  <p>Rebuild estimates use rough 2026 UK rates of around £1,800 to £2,400 per square metre, adjusted for region and type of home. They are a sanity check, not a valuation. For a proper figure use the <a href="https://calculator.bcis.co.uk/" style="color:inherit" rel="noopener">BCIS rebuild calculator</a> or a chartered surveyor.</p>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gbp=n=>n==null||isNaN(n)?'—':'£'+Math.round(n).toLocaleString('en-GB');
+const round1k=n=>Math.round(n/1000)*1000;
+
+/* ---------------------------------------------------------------
+   1. Reading the policy (all in the browser)
+---------------------------------------------------------------- */
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}
+
+async function pdfToPages(file){
+  const buf=await file.arrayBuffer();
+  const doc=await pdfjsLib.getDocument({data:buf,isEvalSupported:false}).promise;
+  const pages=[];
+  for(let i=1;i<=doc.numPages;i++){
+    const pg=await doc.getPage(i);
+    const tc=await pg.getTextContent();
+    let s='';
+    for(const it of tc.items){s+=it.str+(it.hasEOL?'\n':' ')}
+    pages.push(s);
+  }
+  return pages;
+}
+
+const MONEY='£\\s?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d{1,2})?(?:\\s?(?:k|m|million)\\b)?';
+function parseMoney(str){
+  const m=String(str).match(/£\s?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)(?:\s?(k|m|million)\b)?/i);
+  if(!m)return null;
+  let v=parseFloat(m[1].replace(/,/g,''));
+  const u=(m[2]||'').toLowerCase();
+  if(u==='k')v*=1e3;else if(u==='m'||u==='million')v*=1e6;
+  return v;
+}
+const WORDNUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+
+/* Each finder returns {value, page, at, len, text} for the first good hit, or null */
+function scan(pages,re,accept){
+  for(let p=0;p<pages.length;p++){
+    const t=pages[p];re.lastIndex=0;let m;
+    while((m=re.exec(t))){
+      const r=accept(m,t);
+      if(r!=null&&r!==false){
+        const g=m[m.length-1]!=null?m[m.length-1]:m[0];
+        const gi=m.index+m[0].lastIndexOf(g);
+        return {value:r,page:p,at:gi>=m.index?gi:m.index,len:g.length,text:t};
+      }
+      if(m[0].length===0)re.lastIndex++;
+    }
+  }
+  return null;
+}
+function scanAll(pages,re,accept){
+  const out=[];
+  for(let p=0;p<pages.length;p++){
+    const t=pages[p];re.lastIndex=0;let m;
+    while((m=re.exec(t))){
+      const r=accept(m,t);
+      if(r!=null&&r!==false){const g=m[m.length-1]||m[0];const gi=m.index+m[0].lastIndexOf(g);out.push({value:r,page:p,at:gi,len:g.length,text:t})}
+      if(m[0].length===0)re.lastIndex++;
+    }
+  }
+  return out;
+}
+const first=(...hits)=>hits.find(Boolean)||null;
+const ctx=(t,i,before,after)=>t.slice(Math.max(0,i-before),i+after);
+
+function triWord(w){
+  w=w.toLowerCase();
+  if(/^(not included|not covered|not selected|excluded|not taken|no)$/.test(w))return 'no';
+  return 'yes';
+}
+
+function extract(rawPages){
+  const pages=rawPages.map(s=>s.replace(/[ \t ]+/g,' ').replace(/\s*\n\s*/g,'\n'));
+  const flat=pages.map(s=>s.replace(/\n/g,' '));
+  const all=flat.join(' ');
+  const F={};
+
+  /* Buildings sum insured */
+  const sumOK=(lo)=>(m,t)=>{const v=parseMoney(m[m.length-1]);return v>=lo?v:null};
+  const bStrong=new RegExp('buildings?\\s*(?:cover\\s*|insurance\\s*)?(?:sum\\s*insured|limit|cover\\s*limit|amount\\s*insured|maximum)\\s*[:\\-–]?\\s*(?:up\\s*to\\s*|of\\s*)?('+MONEY+')','gi');
+  const bStrong2=new RegExp('sum\\s*insured\\s*[\\-–:(]?\\s*\\(?buildings?\\)?\\s*[:\\-–]?\\s*('+MONEY+')','gi');
+  const bWeak=new RegExp('\\bbuildings?\\b(?:(?!£|excess|accidental|alternative|garden|trees?|single|item|pipes|keys|locks|legal|liability|glass|emergency)[^\\n]){0,60}('+MONEY+')','gi');
+  F.bSI=first(scan(flat,bStrong,sumOK(10000)),scan(flat,bStrong2,sumOK(10000)),scan(pages,bWeak,sumOK(40000)));
+  const blanket=scan(flat,/buildings?[^.]{0,100}?\b(unlimited|no (?:upper )?limit|full (?:cost of )?rebuild(?:ing)?(?: cost)?|rebuild(?:ing)? cost guarantee|blanket)\b/gi,()=>'blanket');
+  const hasB=/\bbuildings?\b/i.test(all), hasC=/\bcontents\b/i.test(all);
+  if(blanket&&(!F.bSI||F.bSI.value>=750000))F.bMode=blanket;
+  else if(F.bSI)F.bMode={value:'fixed',page:F.bSI.page,at:F.bSI.at,len:F.bSI.len,text:F.bSI.text};
+  else if(/contents[ -]only|buildings?(?: cover| insurance)?\s*[:\-–]?\s*(?:not (?:included|covered|selected)|no\b)/i.test(all)||(!hasB&&hasC)){
+    F.bMode=scan(flat,/(contents[ -]only|buildings?(?: cover| insurance)?\s*[:\-–]?\s*(?:not (?:included|covered|selected)|no\b))/gi,()=>'none');
+  }
+
+  /* Contents sum insured */
+  const cStrong=new RegExp('contents\\s*(?:cover\\s*|insurance\\s*)?(?:sum\\s*insured|limit|cover\\s*limit|amount\\s*insured|maximum)\\s*[:\\-–]?\\s*(?:up\\s*to\\s*|of\\s*)?('+MONEY+')','gi');
+  const cStrong2=new RegExp('sum\\s*insured\\s*[\\-–:(]?\\s*\\(?contents\\)?\\s*[:\\-–]?\\s*('+MONEY+')','gi');
+  const cWeak=new RegExp('\\bcontents\\b(?:(?!£|excess|accidental|single|item|valuables?|garden|away|personal|freezer|money|cards?|keys|students?|guests?|visitors?|business|wedding|festiv)[^\\n]){0,60}('+MONEY+')','gi');
+  F.cSI=first(scan(flat,cStrong,sumOK(1000)),scan(flat,cStrong2,sumOK(1000)),scan(pages,cWeak,sumOK(5000)));
+
+  /* Average / underinsurance clause */
+  F.avg=scan(flat,/(condition of average|average clause|\baverage\b(?! (?:age|annual|price|cost of|customer|household))|in proportion|proportion(?:ate(?:ly)?|ally)?|under-?insur(?:ed|ance)|not insured for the full|less than the (?:full )?(?:cost|value) of (?:rebuilding|replacing))/gi,(m,t)=>{
+    const w=ctx(t,m.index,220,220);return /sum insured|rebuild|replace|full value|value of/i.test(w)?'yes':null});
+
+  /* Unoccupancy */
+  const occHits=[
+    ...scanAll(flat,/(?:unoccupied|unoccupancy|unfurnished|not (?:been )?(?:lived|slept) in|since you (?:last )?slept|left empty|without (?:any )?occupants|empty for)[^.]{0,140}?\b(\d{2,3})\s*(?:consecutive\s*)?days/gi,m=>{const d=+m[1];return d>=14&&d<=365?d:null}),
+    ...scanAll(flat,/\b(\d{2,3})\s*(?:consecutive\s*)?days(?: in a row)?[^.]{0,70}?(?:unoccupied|unfurnished|empty|not lived in)/gi,m=>{const d=+m[1];return d>=14&&d<=365?d:null})
+  ];
+  if(occHits.length){occHits.sort((a,b)=>a.value-b.value);F.unocc=occHits[0]}
+
+  /* Single item limit */
+  F.sil=scan(flat,new RegExp('(?:single (?:item|article)(?: limit)?|any (?:one|single) (?:item|article)(?: limit)?|one (?:item|article)|per (?:item|article))[^£.]{0,60}?('+MONEY+')','gi'),sumOK(100));
+  /* Valuables limit */
+  F.val=scan(flat,new RegExp('(?:valuables?|high[- ]risk (?:items|property))(?!\\s*(?:single|per|any one|item))(?:\\s*(?:total\\s*)?(?:limit|in total|sum insured|cover|total|up to))?[^£.]{0,45}?('+MONEY+')','gi'),(m,t)=>{
+    const w=t.slice(m.index,m.index+m[0].length);if(/single|per item|any one|one item|each/i.test(w))return null;const v=parseMoney(m[1]);return v>=1000?v:null});
+
+  /* Personal possessions away from home */
+  F.pp=scan(flat,new RegExp('(?:personal (?:possessions|belongings|items)|(?:cover )?away from (?:the |your )?home|outside (?:the |your )?home)(?:\\s*cover)?\\s*[:\\-–]?\\s*(not included|not covered|not selected|not taken|excluded|included|covered|selected|yes|no|'+MONEY+')\\b','gi'),m=>/£/.test(m[1])?'yes':triWord(m[1]));
+
+  /* Accidental damage */
+  const ad=scanAll(flat,/accidental damage(?: cover)?(?: (?:to|for) (?:your )?(?:the )?(buildings?|contents))?\s*[:\-–]?\s*(?:\((buildings?|contents)\)\s*[:\-–]?\s*)?(not included|not covered|not selected|not taken|excluded|included|covered|selected|yes|no)\b/gi,(m,t)=>{
+    const back=t.slice(Math.max(0,m.index-28),m.index);
+    const lab=(m[1]||m[2]||'')+' '+((back.match(/(buildings?|contents)\s*[:\-–]?\s*$/i)||[])[1]||'');
+    const which=/building/i.test(lab)?'B':/contents/i.test(lab)?'C':'?';
+    return which+':'+triWord(m[3]);
+  });
+  for(const h of ad){const [w,v]=h.value.split(':');
+    if((w==='B'||w==='?')&&!F.adB)F.adB={...h,value:v};
+    if((w==='C'||w==='?')&&!F.adC)F.adC={...h,value:v};}
+
+  /* Excesses */
+  F.xs=scan(flat,new RegExp('(?:standard|compulsory|policy|basic|total|voluntary and compulsory)\\s*excess(?:\\s*(?:amount|applies|of))?[^£.]{0,30}?('+MONEY+')','gi'),sumOK(0));
+  if(!F.xs)F.xs=scan(flat,new RegExp('\\bexcess\\s*[:\\-–]\\s*('+MONEY+')','gi'),sumOK(0));
+  F.xsSub=scan(flat,new RegExp('subsidence[^£.]{0,60}?('+MONEY+')','gi'),(m,t)=>/excess/i.test(ctx(t,m.index,40,m[0].length+45))?parseMoney(m[1]):null);
+  F.xsEow=scan(flat,new RegExp('escape of (?:water|oil)[^£.]{0,60}?('+MONEY+')','gi'),(m,t)=>/excess/i.test(ctx(t,m.index,40,m[0].length+20))?parseMoney(m[1]):null);
+
+  /* What the insurer thinks your home is */
+  F.beds=first(
+    scan(flat,/(?:number of |no\.? of )?bedrooms?\s*[:\-–]\s*(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)\b/gi,m=>WORDNUM[m[1].toLowerCase()]||+m[1]),
+    scan(flat,/\b(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)[ -]bed(?:rooms?|s|ded)?\b/gi,m=>{const v=WORDNUM[m[1].toLowerCase()]||+m[1];return v>=1&&v<=12?v:null})
+  );
+  const PT={detached:'detached','semi detached':'semi','semi-detached':'semi','end of terrace':'terraced','end-of-terrace':'terraced','mid terrace':'terraced','mid-terrace':'terraced',terraced:'terraced',terrace:'terraced',bungalow:'bungalow',flat:'flat',maisonette:'flat',apartment:'flat'};
+  F.ptype=first(
+    scan(flat,/(?:property type|type of (?:property|home|dwelling|house)|home type|dwelling type|house type)\s*[:\-–]?\s*(semi[- ]detached|detached|end[- ]of[- ]terrace|mid[- ]terrace|terraced|terrace|bungalow|flat|maisonette|apartment)/gi,m=>PT[m[1].toLowerCase()]),
+    scan(flat,/\b(semi[- ]detached|detached|end[- ]of[- ]terrace|mid[- ]terrace|terraced) (?:house|home|property|bungalow)\b/gi,m=>PT[m[1].toLowerCase()])
+  );
+  F.year=scan(flat,/(?:year (?:of )?(?:built|construction)|year built|date built|built in|when was (?:your|the) (?:home|property) built\??|year property built)\s*[:\-–]?\s*(?:in\s*|approx(?:imately)?\.?\s*)?(1[5-9]\d\d|20[0-2]\d)\b/gi,m=>+m[1]);
+  F.listed=scan(flat,/listed (?:building|property)\??\s*[:\-–]?\s*(yes|no)\b/gi,m=>m[1].toLowerCase());
+  F.constr=first(
+    scan(flat,/(standard construction|non[- ]standard construction)\s*[:\-–?]?\s*(yes|no)?/gi,m=>{const ns=/non/i.test(m[1]);const yn=(m[2]||'yes').toLowerCase();return (ns?yn==='yes':yn==='no')?'nonstandard':'standard'}),
+    scan(flat,/(?:construction|walls?|wall type|roof type|roof)\s*[:\-–]\s*(brick|stone|concrete|timber[- ]frame(?:d)?|thatch(?:ed)?|slate|tiles?|tiled|prefab\w*)/gi,m=>/timber|thatch|prefab/i.test(m[1])?'nonstandard':'standard')
+  );
+  F.locks=scan(flat,/(five[- ]lever mortice|5[- ]lever mortice|BS\s?3621|BS\s?8621|BS\s?10621|key[- ]operated (?:locks?|security)|multi[- ]point lock(?:ing)?)/gi,()=> 'yes');
+  F.alarm=scan(flat,/((?:intruder|burglar) alarm[^.]{0,80}?(?:must|condition|maintain|set|in full working order)|(?:must|condition)[^.]{0,60}?(?:intruder|burglar) alarm)/gi,()=>'yes');
+  F.claims=scan(flat,/(?:previous|past|number of|no\.? of)\s*claims?(?: in the (?:last|past) \d+ years)?\s*[:\-–]\s*(\d+|none|nil|no claims)\b/gi,m=>/\d/.test(m[1])?+m[1]:0);
+  F.renew=first(scan(flat,/period of (?:insurance|cover)\s*[:\-–]?\s*(?:from\s*)?\d{1,2}(?:st|nd|rd|th)?[\s\/.\-](?:\d{1,2}|[A-Za-z]{3,9})[\s\/.\-]\d{2,4}\s*(?:to|until|-|–)\s*(\d{1,2}(?:st|nd|rd|th)?[\s\/.\-](?:\d{1,2}|[A-Za-z]{3,9})[\s\/.\-]\d{2,4})/gi,m=>m[1]),scan(flat,/(?:renewal date|expiry date|end date|policy ends|cover ends|period of (?:insurance|cover)[^0-9]{0,40}?(?:to|until|-|–)\s*(?:\d{1,2}[\s\/.\-](?:\d{1,2}|[A-Za-z]{3,9})[\s\/.\-]\d{2,4}\s*(?:to|until|-|–)\s*)?)\s*[:\-–]?\s*(\d{1,2}(?:st|nd|rd|th)?[\s\/.\-](?:\d{1,2}|[A-Za-z]{3,9})[\s\/.\-]\d{2,4})/gi,m=>m[1]));
+  F.alt=scan(flat,new RegExp('alternative accommodation[^.]{0,120}?('+MONEY+'|\\d{1,2}\\s?%)','gi'),m=>m[1]);
+  return F;
+}
+
+/* ---------------------------------------------------------------
+   2. The "check what we found" form
+---------------------------------------------------------------- */
+const TRI=(yes,no,uns='Not sure / not found')=>[['',uns],['yes',yes],['no',no]];
+const PF=[
+ {g:'Limits'},
+ {k:'bMode',label:'Buildings cover',type:'select',opts:[['','Not sure'],['fixed','A fixed sum insured'],['blanket','Unlimited or a high blanket limit'],['none','No buildings cover on this policy']],hint:'Covers the structure: walls, roof, floors, fitted kitchen and bathroom.'},
+ {k:'bSI',label:'Buildings sum insured',type:'money',hint:'The most the policy pays to rebuild your home from scratch.'},
+ {k:'cSI',label:'Contents sum insured',type:'money',hint:'The most it pays for everything you would take with you if you moved.'},
+ {k:'sil',label:'Single item limit',type:'money',hint:'The most it pays for any one thing unless you have listed it by name.'},
+ {k:'val',label:'Total limit for valuables',type:'money',hint:'Jewellery, watches, art and similar, added together.'},
+ {k:'unocc',label:'Days the home can be empty before cover is cut',type:'num',unit:'days',hint:'Often 30 or 60 days. After that, theft, vandalism and burst pipes are usually not covered.'},
+ {g:'What is included'},
+ {k:'avg',label:'Underinsurance (average) clause',type:'select',opts:TRI('Yes, it has one','No'),hint:'Lets the insurer pay only part of every claim if your sum insured is too low.'},
+ {k:'adB',label:'Accidental damage to the building',type:'select',opts:TRI('Included','Not included')},
+ {k:'adC',label:'Accidental damage to contents',type:'select',opts:TRI('Included','Not included'),hint:'Spills on carpets, a dropped TV. Not part of basic cover.'},
+ {k:'pp',label:'Belongings covered away from home',type:'select',opts:TRI('Included','Not included'),hint:'Phones, laptops, jewellery and bikes outside the house.'},
+ {k:'xs',label:'Standard excess',type:'money'},
+ {k:'xsSub',label:'Subsidence excess',type:'money'},
+ {k:'xsEow',label:'Escape of water excess',type:'money'},
+ {g:'What the insurer has on record about your home'},
+ {k:'beds',label:'Number of bedrooms',type:'num',hint:'Look in your "statement of fact" or schedule.'},
+ {k:'ptype',label:'Type of property',type:'select',opts:[['','Not sure'],['detached','Detached house'],['semi','Semi-detached house'],['terraced','Terraced house'],['bungalow','Bungalow'],['flat','Flat or maisonette']]},
+ {k:'year',label:'Year built',type:'num'},
+ {k:'listed',label:'Listed building',type:'select',opts:TRI('Yes','No')},
+ {k:'constr',label:'Construction',type:'select',opts:[['','Not sure'],['standard','Standard (brick or stone, tiled or slate roof)'],['nonstandard','Non-standard']]},
+ {k:'claims',label:'Past claims declared',type:'num',hint:'Claims in the last 3 to 5 years that you told them about.'},
+ {g:'Conditions you must meet'},
+ {k:'locks',label:'Specific locks required on doors or windows',type:'select',opts:TRI('Yes','No')},
+ {k:'alarm',label:'An alarm must be set or maintained',type:'select',opts:TRI('Yes','No')},
+ {k:'renew',label:'Renewal date',type:'text'},
+];
+let FOUND={};
+
+function srcLine(h){
+  if(!h)return '';
+  const t=h.text, a=Math.max(0,h.at-80), b=Math.min(t.length,h.at+h.len+80);
+  const pre=t.slice(a,h.at), hit=t.slice(h.at,h.at+h.len), post=t.slice(h.at+h.len,b);
+  return `Found on page ${h.page+1}: <q>${a>0?'…':''}${esc(pre)}<mark>${esc(hit)}</mark>${esc(post)}${b<t.length?'…':''}</q>`;
+}
+function fieldHTML(d,val,hit,showMiss){
+  const id='p_'+d.k;let ctl='';
+  if(d.type==='money')ctl=`<div class="money"><input class="inp" id="${id}" inputmode="numeric" autocomplete="off" value="${val!=null&&val!==''?Math.round(val).toLocaleString('en-GB'):''}"></div>`;
+  else if(d.type==='num')ctl=`<input class="inp" id="${id}" type="number" min="0" inputmode="numeric" value="${val??''}">`;
+  else if(d.type==='text')ctl=`<input class="inp" id="${id}" type="text" value="${esc(val??'')}">`;
+  else ctl=`<select class="inp" id="${id}">${d.opts.map(([v,l])=>`<option value="${v}"${String(val??'')===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+  const src=hit?`<div class="src">${srcLine(hit)}</div>`:(showMiss?`<div class="src miss">Not found in your documents. Check your schedule, or leave blank.</div>`:'');
+  return `<div class="f${hit?' found':''}"><label for="${id}">${esc(d.label)}</label>${ctl}${d.hint?`<div class="hint">${esc(d.hint)}</div>`:''}${src}</div>`;
+}
+function renderPolicyForm(F,fromDoc){
+  FOUND=F;let html='',open=false,n=0;
+  for(const d of PF){
+    if(d.g){html+=(open?'</fieldset>':'')+`<fieldset><legend>${esc(d.g)}</legend>`;open=true;continue}
+    const h=F[d.k];if(h)n++;
+    html+=fieldHTML(d,h?h.value:'',h,fromDoc);
+  }
+  $('policyForm').innerHTML=html+'</fieldset>';
+  $('foundMsg').textContent=fromDoc?`Found ${n} of ${PF.filter(d=>!d.g).length} details automatically.`:'';
+  $('s2sub').textContent=fromDoc
+    ?'These are the parts of the policy that matter most if you need to claim. Check each one against your schedule and correct anything that looks wrong. Leave a box blank if you can\'t find it.'
+    :'Fill in what you can from your schedule. Leave a box blank if you don\'t know.';
+  ['p_bSI','p_cSI','p_sil','p_val','p_xs','p_xsSub','p_xsEow'].forEach(fmtMoneyInput);
+  $('s2').hidden=false;$('s3').hidden=true;$('s4').hidden=true;
+  $('s2').scrollIntoView({block:'start'});
+}
+function fmtMoneyInput(id){const el=$(id);if(!el)return;el.addEventListener('blur',()=>{const v=numFrom(el.value);el.value=v==null?'':Math.round(v).toLocaleString('en-GB')})}
+function numFrom(s){if(s==null)return null;s=String(s).trim().toLowerCase().replace(/[£,\s]/g,'');if(!s)return null;let mult=1;if(/k$/.test(s)){mult=1e3;s=s.slice(0,-1)}else if(/m$/.test(s)){mult=1e6;s=s.slice(0,-1)}const v=parseFloat(s);return isNaN(v)?null:v*mult}
+function readPolicy(){
+  const P={};
+  for(const d of PF){if(d.g)continue;const el=$('p_'+d.k);if(!el)continue;
+    if(d.type==='money')P[d.k]=numFrom(el.value);
+    else if(d.type==='num')P[d.k]=el.value===''?null:+el.value;
+    else P[d.k]=el.value.trim();}
+  if(!P.bMode&&P.bSI)P.bMode='fixed';
+  return P;
+}
+
+/* ---------------------------------------------------------------
+   3. Questions about the home
+---------------------------------------------------------------- */
+const REGIONS=[['london','London',1.18],['se','South East',1.07],['east','East of England',1.03],['sw','South West',1.0],['wm','West Midlands',0.97],['em','East Midlands',0.95],['nw','North West',0.95],['yh','Yorkshire and the Humber',0.93],['ne','North East',0.92],['wales','Wales',0.95],['scot','Scotland',0.97],['ni','Northern Ireland',0.88]];
+const HQ=[
+ {g:'The building'},
+ {k:'type',label:'What type of home is it?',type:'select',opts:[['','Choose…'],['detached','Detached house'],['semi','Semi-detached house'],['terraced','Terraced house (mid or end)'],['bungalow','Bungalow'],['flat','Flat or maisonette']]},
+ {k:'flatB',label:'Who insures the building itself?',type:'select',show:a=>a.type==='flat',opts:[['me','I do, on this policy'],['free','The freeholder or management company'],['unsure','Not sure']],hint:'In most leasehold flats the freeholder insures the structure and you only need contents cover.'},
+ {k:'beds',label:'How many bedrooms?',type:'num',hint:'Count any room built or used as a bedroom, including loft rooms.'},
+ {k:'area',label:'Internal floor area, if you know it',type:'num',unit:'m²',hint:'It\'s on your EPC certificate (search "find energy certificate" on GOV.UK). Leave blank and we\'ll estimate from bedrooms.'},
+ {k:'region',label:'Where is it?',type:'select',opts:[['','Choose…'],...REGIONS.map(r=>[r[0],r[1]])]},
+ {k:'age',label:'Roughly when was it built?',type:'select',opts:[['','Choose…'],['pre1900','Before 1900'],['1900','1900 to 1945'],['1946','1946 to 1979'],['1980','1980 to 2008'],['2009','2009 or later']]},
+ {k:'constr',label:'What is it built from?',type:'select',opts:[['standard','Brick or stone walls, tiled or slate roof'],['timber','Timber frame'],['flatroof','More than a quarter of the roof is flat'],['thatch','Thatched roof'],['other','Something else (concrete panels, steel frame, prefab)'],['unsure','Not sure']]},
+ {k:'listed',label:'Is it a listed building?',type:'select',opts:[['no','No'],['yes','Yes'],['unsure','Not sure']]},
+ {k:'garage',label:'Garage or outbuildings',type:'select',opts:[['none','None'],['attached','Attached or integral garage'],['detached','Separate garage, workshop or garden room']]},
+ {k:'changes',label:'Since you took out this policy, have you…',type:'checks',opts:[['ext','Built an extension'],['loft','Converted the loft'],['garconv','Converted a garage'],['kitchen','Fitted a new kitchen or bathroom'],['solar','Added solar panels or a heat pump']]},
+ {k:'works',label:'Is any building work happening or planned in the next 12 months?',type:'select',opts:[['no','No'],['yes','Yes']]},
+ {k:'subs',label:'Has the home ever had subsidence, or are there large cracks?',type:'select',opts:[['no','No'],['yes','Yes'],['unsure','Not sure']]},
+ {k:'flood',label:'Flooding',type:'select',opts:[['no','Never flooded, not near a river or the coast'],['near','Not flooded, but close to a river, stream or the coast'],['yes','It has flooded before']]},
+ {g:'How it is used'},
+ {k:'main',label:'Who lives there?',type:'select',opts:[['main','I live there full time, it\'s my main home'],['second','It\'s a second or holiday home'],['let','It\'s rented out to tenants'],['empty','Nobody lives there at the moment']]},
+ {k:'away',label:'Will it be empty for a long stretch in the next year?',type:'select',hint:'Long holidays, a stay abroad, a hospital stay, or a house waiting to be sold.',opts:[['no','No, never more than a few weeks'],['30','Yes, between 30 and 60 days in a row'],['60','Yes, more than 60 days in a row']]},
+ {k:'guests',label:'Lodgers or paying guests',type:'select',opts:[['none','None'],['lodger','A lodger rents a room'],['short','I let it out short term (Airbnb or similar)']]},
+ {k:'work',label:'Working from home',type:'select',opts:[['no','No'],['office','Yes, office work only'],['clients','Yes, and clients visit or I keep stock or equipment']]},
+ {k:'kids',label:'Young children or pets at home?',type:'select',opts:[['no','No'],['yes','Yes']]},
+ {g:'Your belongings'},
+ {k:'contents',label:'What would it cost to replace everything you own, new?',type:'money',hint:'Everything you would take if you moved, including clothes, furniture, electricals and things in the loft or shed. Most people guess too low.',calc:true},
+ {k:'items',label:'Anything worth more than £1,000 on its own?',type:'items',hint:'Rings, watches, laptops, bikes, cameras, instruments, designer bags.'},
+ {k:'takeout',label:'Do you take phones, laptops, jewellery or bikes out of the house?',type:'select',opts:[['yes','Yes'],['no','No']]},
+ {g:'Security'},
+ {k:'locks',label:'What locks are on your front and back doors?',type:'select',opts:[['mortice','Five-lever mortice locks (BS3621) or multi-point locks'],['other','Something else (a single latch, old locks)'],['unsure','Not sure']],hint:'A uPVC door that locks at several points when you lift the handle is a multi-point lock. A five-lever lock has "BS3621" stamped on the edge.'},
+ {k:'winlocks',label:'Do the downstairs windows have key-operated locks?',type:'select',opts:[['yes','Yes'],['no','No'],['unsure','Not sure']]},
+ {k:'alarm',label:'Burglar alarm',type:'select',opts:[['none','None'],['bells','Yes, a bells-only alarm'],['monitored','Yes, a monitored alarm'],['broken','Fitted but not working or not used']]},
+ {g:'What you told the insurer'},
+ {k:'claims',label:'How many home insurance claims have you made in the last 5 years?',type:'num'},
+ {k:'declare',label:'Has anyone who lives there had a county court judgment, bankruptcy, or an unspent criminal conviction?',type:'select',opts:[['no','No'],['yes','Yes']],hint:'Insurers usually ask this. Your answer stays on this page.'},
+];
+const CALC=[['furn','Furniture',4000],['elec','TVs and electricals',2500],['comp','Phones, laptops, tablets',2000],['clothes','Clothes and shoes',4000],['kitchen','Kitchen items and appliances',2500],['soft','Beds, bedding, curtains, rugs',2500],['jewel','Jewellery and watches',1500],['hobby','Bikes, sport, hobbies',1000],['books','Books, games, music, toys',1000],['garden','Garden and tools',1000],['other','Everything else (loft, shed, decorations)',1500]];
+
+function renderHomeForm(){
+  let html='',open=false;
+  for(const d of HQ){
+    if(d.g){html+=(open?'</fieldset>':'')+`<fieldset><legend>${esc(d.g)}</legend>`;open=true;continue}
+    const id='h_'+d.k;let ctl='',extra='';
+    if(d.type==='select')ctl=`<select class="inp" id="${id}">${d.opts.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('')}</select>`;
+    else if(d.type==='num')ctl=`<input class="inp" id="${id}" type="number" min="0" inputmode="numeric" ${d.unit?`placeholder="${d.unit}"`:''}>`;
+    else if(d.type==='money')ctl=`<div class="money"><input class="inp" id="${id}" inputmode="numeric" autocomplete="off"></div>`;
+    else if(d.type==='checks'){extra=`<div class="checks" id="${id}">${d.opts.map(([v,l])=>`<label><input type="checkbox" value="${v}"> ${esc(l)}</label>`).join('')}</div>`}
+    else if(d.type==='items'){extra=`<div class="items" id="items"></div><div><button type="button" id="addItem">+ Add an item</button></div>`}
+    if(d.calc)extra=`<details class="calc"><summary>Help me add it up</summary><div class="grid">${CALC.map(([k,l,p])=>`<label>${esc(l)}<div class="money"><input class="inp cin" data-k="${k}" inputmode="numeric" placeholder="${p.toLocaleString('en-GB')}"></div></label>`).join('')}</div><div class="tot"><span>Total: <b id="calcTot">£0</b></span><button type="button" id="useCalc">Use this total</button><span class="hint" style="font-size:12.5px;color:var(--muted)">The grey numbers are rough examples for a 3-bedroom home, not your figures.</span></div></details>`;
+    const tag=(d.type==='checks'||d.type==='items')?'div class="lab"':`label for="${id}"`;
+    html+=`<div class="f" data-q="${d.k}"><${tag}>${esc(d.label)}</${tag.split(' ')[0]}>${ctl}${d.hint?`<div class="hint">${esc(d.hint)}</div>`:''}${extra}</div>`;
+  }
+  $('homeForm').innerHTML=html+'</fieldset>';
+  fmtMoneyInput('h_contents');
+  $('homeForm').addEventListener('change',syncShow);
+  document.querySelectorAll('.cin').forEach(el=>el.addEventListener('input',calcTotal));
+  $('useCalc').addEventListener('click',()=>{const t=calcTotal();if(t>0){$('h_contents').value=t.toLocaleString('en-GB');$('h_contents').focus()}});
+  $('addItem').addEventListener('click',()=>addItem());
+  addItem();
+  syncShow();
+}
+function calcTotal(){let t=0;document.querySelectorAll('.cin').forEach(el=>{t+=numFrom(el.value)||0});$('calcTot').textContent=gbp(t);return t}
+function addItem(name='',value='',out='home'){
+  const row=document.createElement('div');row.className='item';
+  row.innerHTML=`<input class="inp" placeholder="e.g. engagement ring" aria-label="Item" value="${esc(name)}"><div class="money"><input class="inp" inputmode="numeric" placeholder="value" aria-label="Value" value="${esc(value)}"></div><select class="inp" aria-label="Where it is kept"><option value="home">Stays at home</option><option value="out"${out==='out'?' selected':''}>Taken out too</option></select><button type="button" aria-label="Remove item">×</button>`;
+  row.querySelector('button').addEventListener('click',()=>{row.remove();if(!$('items').children.length)addItem()});
+  $('items').appendChild(row);
+}
+function syncShow(){
+  const a=readHome();
+  for(const d of HQ){if(!d.show)continue;const el=document.querySelector(`.f[data-q="${d.k}"]`);if(el)el.hidden=!d.show(a)}
+}
+function readHome(){
+  const A={};
+  for(const d of HQ){if(d.g)continue;const el=$('h_'+d.k);
+    if(d.type==='checks')A[d.k]=[...document.querySelectorAll('#h_'+d.k+' input:checked')].map(i=>i.value);
+    else if(d.type==='items')A.items=[...document.querySelectorAll('#items .item')].map(r=>{const f=r.querySelectorAll('input,select');return {name:f[0].value.trim(),value:numFrom(f[1].value),out:f[2].value==='out'}}).filter(i=>i.value>0);
+    else if(!el)continue;
+    else if(d.type==='money')A[d.k]=numFrom(el.value);
+    else if(d.type==='num')A[d.k]=el.value===''?null:+el.value;
+    else A[d.k]=el.value;}
+  return A;
+}
+
+/* ---------------------------------------------------------------
+   4. Rebuild estimate and the checks
+---------------------------------------------------------------- */
+const AREA_HOUSE={1:50,2:72,3:93,4:125,5:160,6:195},AREA_FLAT={1:48,2:68,3:88,4:110};
+function rebuildEstimate(a){
+  const beds=Math.max(1,Math.min(a.beds||3,8));
+  const assumed=!a.area;
+  let area=a.area||(a.type==='flat'?(AREA_FLAT[Math.min(beds,4)]):(AREA_HOUSE[Math.min(beds,6)]+(beds>6?(beds-6)*30:0)));
+  const reg=REGIONS.find(r=>r[0]===a.region);
+  let f=reg?reg[2]:1;
+  f*={detached:1.08,semi:1,terraced:0.95,bungalow:1.12,flat:1.1}[a.type]||1;
+  f*={pre1900:1.25,'1900':1.1}[a.age]||1;
+  if(['timber','thatch','other','flatroof'].includes(a.constr))f*=a.constr==='thatch'?1.3:1.12;
+  if(a.listed==='yes')f*=1.35;
+  let mid=area*2100*f;
+  if(a.garage==='attached')mid+=18*2100*0.6*(reg?reg[2]:1);
+  if(a.garage==='detached')mid+=20*2100*0.55*(reg?reg[2]:1);
+  return {area:Math.round(area),assumed,mid:round1k(mid),low:round1k(mid*1800/2100),high:round1k(mid*2400/2100),regionKnown:!!reg};
+}
+const AGE_RANGE={pre1900:[0,1899],'1900':[1900,1945],'1946':[1946,1979],'1980':[1980,2008],'2009':[2009,2100]};
+const TYPE_NAME={detached:'detached house',semi:'semi-detached house',terraced:'terraced house',bungalow:'bungalow',flat:'flat'};
+
+function check(P,A){
+  const R=[];const add=(level,title,why,todo,ask)=>R.push({level,title,why,todo,ask});
+  const needB=!(A.type==='flat'&&A.flatB==='free');
+  const est=rebuildEstimate(A);
+  const sil=P.sil||null, silTxt=sil?gbp(sil):'your single item limit';
+
+  /* How the home is used */
+  if(A.main==='let')add('red','Rented homes need landlord insurance','Standard home insurance is for the home you live in. If tenants live there, a claim can be refused and the policy cancelled.','Switch to a landlord insurance policy before anything happens.','My home is rented to tenants. Does this policy cover that, or do I need landlord insurance?');
+  else if(A.main==='second')add('red','Make sure the insurer knows this is a second home','Many home policies assume you live there full time. Second homes are usually empty for long stretches, which triggers the empty-home rules.','Tell the insurer it\'s a second home, or get a specialist second-home policy.','This is a second home and isn\'t lived in full time. Am I covered, and what are the rules when it\'s empty?');
+  else if(A.main==='empty')add('red','Empty homes usually need a different policy','Once a home has been empty for 30 to 60 days, most policies stop covering theft, vandalism and burst pipes, and some stop covering anything.','Tell the insurer now. You may need unoccupied property insurance until someone moves in.','The property is currently empty. What cover do I have, and do I need an unoccupied property policy?');
+
+  /* Buildings sum insured */
+  if(needB){
+    if(P.bMode==='none')add('red','No buildings cover found','If you own a house, you are responsible for insuring the structure. Without buildings cover, a fire or flood could leave you paying to rebuild. Your mortgage lender will also require it.','If your buildings cover is on a separate policy, check that one too. If not, get buildings cover now.','Can you confirm whether I have buildings cover, and for how much?');
+    else if(P.bSI){
+      const r=P.bSI/est.mid, short=1-P.bSI/est.mid;
+      const range=`${gbp(est.low)} to ${gbp(est.high)}`;
+      const basis=`Based on ${est.assumed?'about ':''}${est.area} m² ${est.assumed?'(estimated from '+(A.beds||3)+' bedrooms) ':''}${A.type?'for a '+TYPE_NAME[A.type]+' ':''}${est.regionKnown?'in '+REGIONS.find(x=>x[0]===A.region)[1]:'(region not given, UK average used)'}.`;
+      const avgLine=P.avg==='yes'
+        ?` Your policy has an underinsurance clause. If the insurer agrees you are underinsured by ${Math.round(short*100)}%, a £20,000 repair could be cut to about ${gbp(Math.round(20000*r/100)*100)}, and a total loss would leave you about ${gbp(est.mid-P.bSI)} short.`
+        :P.avg==='no'?` We didn't find an underinsurance clause, but a total loss would still leave you about ${gbp(est.mid-P.bSI)} short.`
+        :` Most policies have an underinsurance clause. If yours does, a £20,000 repair could be cut to about ${gbp(Math.round(20000*r/100)*100)}, and a total loss would leave you about ${gbp(est.mid-P.bSI)} short.`;
+      if(P.bSI<est.low)add('red',`Your buildings cover of ${gbp(P.bSI)} looks too low`,`A rough estimate to rebuild a home like yours is ${range}. ${basis}${avgLine}`,'Get a proper rebuild figure from the free BCIS rebuild calculator (or a surveyor for unusual homes), then raise your sum insured. Use the cost to rebuild, not what the house would sell for, which is a different number.','My buildings sum insured looks below the rebuild cost. Can I increase it, and does my policy have an average or underinsurance clause?');
+      else if(P.bSI<est.mid)add('amber',`Your buildings cover of ${gbp(P.bSI)} is on the low side`,`A rough estimate to rebuild a home like yours is ${range}. Your cover is inside that range but below the middle. ${basis} Rebuild costs rose about 5% in the year to January 2026.`,'Run the free BCIS rebuild calculator to confirm. It takes about ten minutes.','Is my buildings sum insured index-linked, so it rises with building costs each year?');
+      else if(P.bSI>est.high*1.6)add('info',`Your buildings cover of ${gbp(P.bSI)} may be more than you need`,`A rough estimate to rebuild a home like yours is ${range}. Being over-insured won't stop a claim, but you may be paying for cover you could never use. People often insure for the sale price, which is usually higher than the cost to rebuild.`,'Check with the BCIS rebuild calculator. If it comes out lower, ask whether reducing it lowers your premium.');
+      else add('green',`Buildings cover of ${gbp(P.bSI)} looks reasonable`,`It's at or above a rough rebuild estimate of ${range}. ${basis}`);
+    } else if(P.bMode==='blanket')add('green','Buildings cover has a high or unlimited limit','You are less exposed to underinsurance. The details the insurer holds about your home still need to be right, or they can refuse the claim.');
+    else add('amber','We couldn\'t find your buildings sum insured','This is the single most important number on the policy. If it is lower than the cost to rebuild, every claim can be reduced.','Find it on your schedule and enter it in step 2, or ask your insurer.','What is my buildings sum insured, and is it index-linked?');
+    if(A.listed==='yes'||['timber','thatch','other'].includes(A.constr)||A.age==='pre1900')
+      add('amber','Online rebuild estimates aren\'t reliable for your home',`${A.listed==='yes'?'Listed buildings must often be rebuilt with matching materials and methods':'Older or unusual homes can cost far more to rebuild than standard ones'}, which online calculators don't capture. Our estimate includes an uplift, but it's only a guide.`,'Ask a chartered surveyor (RICS) for a rebuild cost valuation. It usually costs a few hundred pounds and protects a much bigger number.');
+  } else add('info','The freeholder insures your building','Check with your managing agent that the building is insured and ask for a copy of the certificate. You only need contents cover yourself, plus any improvements you\'ve made inside the flat if the lease says so.');
+
+  /* Details on record */
+  if(P.beds&&A.beds&&P.beds!==A.beds)add('red',`Bedrooms don't match: insurer has ${P.beds}, you said ${A.beds}`,'This is exactly the kind of mistake that led an insurer to refuse a whole claim after a house fire. If a detail would have changed the price or whether they\'d cover you, they can cut or refuse a claim.','Phone the insurer and correct it. Expect the premium to change slightly. That is far better than a refused claim.','The number of bedrooms on my policy is wrong. Please update it to '+A.beds+'.');
+  if(P.ptype&&A.type&&P.ptype!==A.type)add('red',`Property type doesn't match: insurer has ${TYPE_NAME[P.ptype]}, you said ${TYPE_NAME[A.type]}`,'The type of home affects the rebuild cost and the risk. A wrong answer can be treated as a misrepresentation.','Ask the insurer to correct it.','My property type is recorded wrongly. Please update it to '+TYPE_NAME[A.type]+'.');
+  if(P.year&&A.age){const [lo,hi]=AGE_RANGE[A.age];if(P.year<lo-5||P.year>hi+5)add('amber',`Year built (${P.year}) doesn't match what you told us`,'The age of a home affects how it would be rebuilt and how likely problems like subsidence are. Approximate dates are usually fine, but it should be roughly right.','If it\'s wrong, ask the insurer to correct it.','Can you check the year built on my policy?')}
+  if(A.listed==='yes'&&P.listed!=='yes')add('red','Is the insurer aware your home is listed?',P.listed==='no'?'Your policy records the home as not listed.':'We couldn\'t see this in your documents. Listed homes cost much more to rebuild, so insurers need to know.','Confirm with the insurer that your listed status is on record.','My home is a listed building. Is that recorded on my policy?');
+  if(['timber','thatch','other','flatroof'].includes(A.constr)){
+    if(P.constr==='standard')add('red','Your home may be recorded as standard construction','You said it has '+({timber:'a timber frame',thatch:'a thatched roof',other:'non-standard construction',flatroof:'a large flat roof'}[A.constr])+', but the policy appears to say standard construction. This is a common reason for refused claims.','Ask the insurer to update it. You may need a specialist policy.','My home is not standard construction. Please check my policy records this correctly.');
+    else add('amber','Make sure your construction type was declared','Insurers ask whether a home is "standard construction" (brick or stone walls and a tiled or slate roof). Yours may not be.','Check your statement of fact and correct it if needed.','Is my home recorded as non-standard construction?');
+  }
+  const ch=A.changes||[];
+  if(ch.some(c=>['ext','loft','garconv'].includes(c)))add('red','You\'ve made the home bigger since the policy started',`${ch.includes('ext')?'An extension':ch.includes('loft')?'A loft conversion':'A garage conversion'} adds rebuild cost${ch.includes('loft')||ch.includes('garconv')?' and may add a bedroom':''}. If the insurer hasn't been told, your sum insured and your details are both out of date.`,'Tell the insurer, update the bedroom count and raise the buildings sum insured.','I\'ve made changes to the home since the policy started. Can I update my details and sum insured?');
+  else if(ch.length)add('amber','Tell your insurer about improvements','A new kitchen, bathroom, solar panels or a heat pump all add to the cost of rebuilding or replacing, and some insurers want to know about solar panels specifically.','Let the insurer know and check your sum insured still covers it.','I\'ve had improvements done. Does my sum insured still cover them?');
+  if(A.works==='yes')add('amber','Tell the insurer before building work starts','Many policies exclude damage caused during building work, and some limit cover while the home is a building site.','Tell the insurer before work starts, and check your builder has public liability insurance.','I\'m having building work done. Does my cover change while it\'s happening?');
+  if(A.subs==='yes')add('amber','Subsidence history must be declared','If the home has had subsidence and the insurer wasn\'t told, they can refuse a claim and cancel the policy.'+(P.xsSub?` Your subsidence excess is ${gbp(P.xsSub)}.`:' Subsidence excesses are often £1,000 or more.'),'Check your statement of fact says yes to past subsidence.','Is my home\'s subsidence history recorded on my policy?');
+  if(A.flood==='yes')add('amber','Past flooding must be declared','A flood in the past is something insurers almost always ask about. If it wasn\'t declared, a flood claim can be refused.'+(A.age&&A.age!=='2009'?' Your home may qualify for the Flood Re scheme, which helps insurers offer affordable flood cover for homes built before 2009.':A.age==='2009'?' Homes built from 2009 onwards are not eligible for the Flood Re scheme, so check flood cover carefully.':''),'Check your statement of fact and make sure flood is not excluded on your schedule.','Is flood damage covered on my policy, and is there a separate flood excess?');
+  else if(A.flood==='near')add('info','Check flood isn\'t excluded','Being near water doesn\'t need declaring unless asked, but check your schedule doesn\'t list flood as an exclusion or carry a high flood excess.'+(A.age&&A.age!=='2009'?' If cover is hard to find, homes built before 2009 may qualify for Flood Re.':''));
+
+  /* Empty home */
+  const days=P.unocc;
+  const dTxt=days?days+' days':'30 or 60 days (we couldn\'t find your limit)';
+  if(A.away==='60'||(A.away==='30'&&(!days||days<=30)))add('red','Your home will be empty longer than the policy allows',`Your policy cuts cover after ${dTxt} empty. After that, things like theft, vandalism and burst pipes are typically not covered, and burst pipes are one of the most common claims in winter.`,'Tell the insurer before you go. Ask for an extension, or arrange for someone to stay overnight regularly. Turn off the water and drain the system if no one will be there in winter.','I\'ll be away for more than '+(days||30)+' days. What do I need to do to stay covered?');
+  else if(A.away==='30')add('amber','Tell the insurer you\'ll be away','You\'ll be inside your '+days+'-day limit, but some policies also ask to be told about long absences, and some need the water turned off.','Check the conditions section of your policy before you go.');
+  else if(A.main==='main')add('green','Empty-home limit: '+(days?days+' days':'not found'),days?`Fine for how you use the home. Bear it in mind for long trips or a hospital stay.`:'Most policies cut cover after 30 or 60 days empty. Check yours before any long trip.');
+
+  if(A.guests==='lodger')add('red','Lodgers must be declared','Most policies need to know about lodgers. Theft by someone you\'ve let into the home is usually not covered, and an undeclared lodger can give the insurer grounds to refuse a claim.','Tell the insurer. Some offer cover for lodgers, others need a specialist policy.','I have a lodger. Am I covered, and what changes?');
+  if(A.guests==='short')add('red','Short-term letting usually isn\'t covered','Most home policies exclude any loss while the home is let to paying guests, and some say letting it out at all invalidates the policy.','Get specialist home-sharing cover, or check whether the platform\'s host protection fills the gap (it usually isn\'t full insurance).','I let my home on a short-term basis. Does this policy cover that?');
+  if(A.work==='clients')add('amber','Business visitors and stock may not be covered','Home policies usually cover office work at home, but not business equipment above a small limit, stock, or injury to clients who visit.','Tell the insurer, and ask whether you need business insurance for equipment and public liability.','I work from home and clients visit (or I keep stock). Am I covered?');
+
+  /* Contents */
+  if(A.contents){
+    if(!P.cSI)add('amber','We couldn\'t find contents cover','If you don\'t have contents cover, everything you own is uninsured against fire, flood and theft.','Check your schedule. If it isn\'t there, get contents cover.','Do I have contents cover, and what is the limit?');
+    else if(P.cSI<A.contents*0.9){const sh=1-P.cSI/A.contents;add('red',`Contents cover of ${gbp(P.cSI)} is below what your belongings cost to replace`,`You estimated ${gbp(A.contents)}. You\'re about ${Math.round(sh*100)}% short. With an underinsurance clause, the insurer could pay only around ${Math.round(100-sh*100)}% of every contents claim, not just a total loss.`,'Raise your contents sum insured to at least '+gbp(A.contents)+'.','Can I raise my contents sum insured to '+gbp(A.contents)+'?')}
+    else if(P.cSI<A.contents)add('amber','Contents cover is just under your estimate',`You\'re covered for ${gbp(P.cSI)} against an estimate of ${gbp(A.contents)}. Most people under-estimate, so a little headroom helps.`,'Consider raising it slightly.');
+    else add('green',`Contents cover of ${gbp(P.cSI)} covers your estimate of ${gbp(A.contents)}`,'Remember to count things in the loft, shed and garage when you next review it.');
+  } else if(P.cSI)add('info','Check your contents total','You didn\'t give an estimate of your belongings, so we couldn\'t check your contents cover of '+gbp(P.cSI)+'. Use "Help me add it up" in step 3.');
+
+  const items=A.items||[];
+  const over=items.filter(i=>i.value>(sil||1000));
+  for(const i of over)add('red',`${i.name||'An item'} (${gbp(i.value)}) is over ${sil?'your single item limit of '+gbp(sil):'the usual single item limit (often £1,000 to £2,500)'}`,`If it isn't listed by name on your policy, the most you'd get back is ${sil?gbp(sil):'the single item limit'}.`,'Check whether it\'s listed as a "specified item" on your schedule. If not, add it with a receipt or valuation.','Is my '+(i.name||'item')+' worth '+gbp(i.value)+' listed as a specified item?');
+  const valTot=items.reduce((s,i)=>s+i.value,0);
+  if(P.val&&valTot>P.val)add('red','Your valuables add up to more than the valuables limit',`The items you listed total ${gbp(valTot)}, but the policy pays at most ${gbp(P.val)} for valuables in total.`,'Raise the valuables limit or specify the larger items.','Can I increase my valuables limit to '+gbp(valTot)+'?');
+  const outItems=items.filter(i=>i.out);
+  if((A.takeout==='yes'||outItems.length)&&P.pp!=='yes')add('amber',P.pp==='no'?'Nothing is covered once it leaves the house':'We couldn\'t confirm cover away from home',`You take things like ${outItems.length?outItems.map(i=>i.name||'items').slice(0,3).join(', '):'phones, laptops or jewellery'} out with you. Without "personal possessions" cover they aren\'t insured outside the home.`,'Add personal possessions cover, and check its single item limit too.','Do I have personal possessions cover for things I take out of the house?');
+  if(A.kids==='yes'&&(P.adC!=='yes'||(needB&&P.adB!=='yes')))add('amber','Consider accidental damage cover','With children or pets, spills, breakages and a ball through a window are the most likely claims, and basic cover only pays for specific events like fire, flood and theft.','Ask what it would cost to add accidental damage for '+(P.adC!=='yes'&&needB&&P.adB!=='yes'?'buildings and contents':P.adC!=='yes'?'contents':'buildings')+'.','How much would accidental damage cover add to my premium?');
+
+  /* Security */
+  if(P.locks==='yes'){
+    if(A.locks==='other')add('red','Your locks may not meet the policy condition','Your policy names specific locks. If a burglar gets in and your locks don\'t meet that standard, the insurer can refuse the theft claim.','Have a locksmith fit five-lever (BS3621) or multi-point locks, or ask the insurer to remove the condition.','My locks may not meet the condition in my policy. What do I need?');
+    else if(A.locks==='unsure')add('amber','Check your locks match the policy condition','Your policy names specific locks. Look on the edge of the door for "BS3621", or check that the door locks at several points when you lift the handle.','Check, and fix anything that doesn\'t meet the condition.');
+    if(A.winlocks==='no'||A.winlocks==='unsure')add('amber','Check window lock requirements','Many policies with lock conditions also require key-operated locks on accessible windows.','Read the security section of your policy.');
+  } else if(!P.locks)add('info','Look for a security condition','Some policies only pay for theft if specific locks or an alarm are used. We couldn\'t find one in your documents, but check the conditions section.');
+  if(P.alarm==='yes'&&(A.alarm==='none'||A.alarm==='broken'))add('red','Your policy expects an alarm',A.alarm==='broken'?'You said the alarm is fitted but not working or not used. If the policy says it must be set when the home is empty, a theft claim can be refused.':'Your policy mentions an alarm condition, but you said there isn\'t one.','Get the alarm working and set it whenever the home is empty, or ask the insurer to remove the condition.','Does my policy require an alarm, and what exactly do I need to do?');
+
+  /* What you told the insurer */
+  if(P.claims!=null&&A.claims!=null&&A.claims>P.claims)add('red','Your past claims may not match what was declared',`The policy shows ${P.claims} past claim${P.claims===1?'':'s'}, you said ${A.claims}. Missing a past claim is one of the most common reasons insurers cancel policies when you try to claim, even if the old claim was small or with another insurer.`,'Tell the insurer about every claim in the period they asked about.','I need to add a past claim to my policy details.');
+  else if(A.claims>0&&P.claims==null)add('amber','Check your past claims were declared','Insurers ask about claims over the last 3 to 5 years, including ones with other insurers. A missing claim is a common reason a policy is cancelled at claim time.','Check your statement of fact lists them all.');
+  if(A.declare==='yes')add('amber','Check this was declared','Insurers usually ask about county court judgments, bankruptcy and unspent convictions for everyone in the household. If the answer on your policy is "no" and that\'s wrong, the insurer can cancel the policy and refuse claims.','Look at your statement of fact. If it\'s wrong, tell the insurer.');
+
+  /* Always */
+  const xs=[P.xs&&('standard '+gbp(P.xs)),P.xsEow&&('escape of water '+gbp(P.xsEow)),P.xsSub&&('subsidence '+gbp(P.xsSub))].filter(Boolean);
+  if(xs.length)add('info','Your excesses',`You pay the first part of every claim: ${xs.join(', ')}. Make sure you could afford these if you claimed tomorrow.`);
+  add('info','Read your statement of fact','It\'s the document listing everything you told the insurer. It usually comes with your renewal. Every line must still be true. Most refused claims come from something on this page being wrong or out of date.'+(P.renew?` Your renewal date looks like ${P.renew}. Check it again then.`:''));
+
+  const order={red:0,amber:1,green:2,info:3};
+  return {R:R.sort((x,y)=>order[x.level]-order[y.level]),est};
+}
+
+function renderReport(P,A){
+  const {R,est}=check(P,A);
+  const c={red:0,amber:0,green:0,info:0};R.forEach(r=>c[r.level]++);
+  const verdict=c.red?`We found <b>${c.red} thing${c.red>1?'s':''}</b> that could stop a claim being paid in full. Each one is usually fixed with a phone call to your insurer.`
+    :c.amber?'Nothing looks seriously wrong, but there are a few things worth checking.':'Your cover looks like a good match for your home. Run this again at renewal or if anything changes.';
+  const LBL={red:'Could stop or cut a claim',amber:'Worth checking',green:'Looks fine',info:'Good to know'};
+  const card=r=>`<article class="card ${r.level}"><div class="lvl">${LBL[r.level]}</div><h3>${esc(r.title)}</h3><p>${esc(r.why)}</p>${r.todo?`<div class="do"><b>What to do</b>${esc(r.todo)}</div>`:''}</article>`;
+  const asks=R.filter(r=>r.ask&&(r.level==='red'||r.level==='amber')).map(r=>r.ask);
+  let html=`<div class="summary"><div class="s-red"><b>${c.red}</b>could stop a claim</div><div class="s-amber"><b>${c.amber}</b>worth checking</div><div class="s-green"><b>${c.green}</b>look fine</div><div class="s-info"><b>${c.info}</b>good to know</div></div>
+  <p class="verdict">${verdict}</p>`;
+  html+=R.map(card).join('');
+  if(asks.length)html+=`<h3 class="group-h">Questions to ask your insurer</h3><ol class="asks" id="asks">${asks.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>`;
+  html+=`<div class="tools noprint"><button type="button" id="copyAsks"${asks.length?'':' hidden'}>Copy questions</button><button type="button" id="print">Print or save as PDF</button><button type="button" id="edit">Change my answers</button><button type="button" id="restart">Start again</button></div>`;
+  $('report').innerHTML=html;
+  $('s4').hidden=false;$('s4').scrollIntoView({block:'start'});
+  const cb=$('copyAsks');cb&&cb.addEventListener('click',()=>{navigator.clipboard.writeText(asks.map((q,i)=>`${i+1}. ${q}`).join('\n')).then(()=>{cb.textContent='Copied';setTimeout(()=>cb.textContent='Copy questions',1500)}).catch(()=>{cb.textContent='Copy not allowed here'})});
+  $('print').addEventListener('click',()=>window.print());
+  $('edit').addEventListener('click',()=>$('s3').scrollIntoView({block:'start'}));
+  $('restart').addEventListener('click',()=>location.reload());
+  return R;
+}
+
+/* ---------------------------------------------------------------
+   Sample policy (made up) for people who want to try it first
+---------------------------------------------------------------- */
+const SAMPLE=[
+`HOME INSURANCE SCHEDULE
+Policyholder: Mr A Sample   Policy number: HS-000000-DEMO
+Period of insurance: 14/03/2026 to 13/03/2027
+Your property
+Property type: Semi-detached house
+Number of bedrooms: 3
+Year built: 1962
+Standard construction: Yes
+Listed building: No
+Previous claims in the last 5 years: 0
+Your cover
+Buildings sum insured: £245,000
+Accidental damage to buildings: Included
+Contents sum insured: £35,000
+Accidental damage to contents: Not included
+Personal possessions away from home: Not included
+Valuables limit: £10,000
+Single item limit: £1,500
+Specified items: None
+Excesses
+Standard excess: £250
+Escape of water excess: £350
+Subsidence excess: £1,000
+Alternative accommodation: up to 20% of the buildings sum insured`,
+`POLICY WORDING (EXTRACT)
+Conditions
+Unoccupancy. You must tell us if your home will be unoccupied for more than 30 consecutive days. We will not cover loss or damage caused by theft, malicious damage or escape of water when your home has been unoccupied for more than 30 consecutive days.
+Security. All final exit doors must be secured by a five-lever mortice deadlock (BS3621) or a multi-point locking system, and all accessible windows must have key-operated locks. If you do not meet this condition we will not pay for theft or attempted theft unless entry was gained by force.
+Underinsurance. If at the time of any loss or damage the sum insured is less than the full cost of rebuilding your home or replacing your contents as new, we will only pay a proportion of the claim, in proportion to the amount by which you are underinsured.`
+];
+
+/* ---------------------------------------------------------------
+   Wiring
+---------------------------------------------------------------- */
+const status=(msg,err)=>{const s=$('status');s.textContent=msg;s.className='status'+(err?' err':'')};
+async function handleFiles(list){
+  const files=[...list].filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name));
+  if(!files.length){status('Please choose a PDF file.',true);return}
+  if(!window.pdfjsLib){status('The PDF reader didn\'t load. Check your connection and refresh, or paste the text instead.',true);return}
+  $('files').innerHTML=files.map(f=>`<li>📄 ${esc(f.name)}</li>`).join('');
+  status('Reading your policy…');
+  try{
+    let pages=[];
+    for(const f of files){pages=pages.concat(await pdfToPages(f))}
+    const chars=pages.join('').replace(/\s/g,'').length;
+    if(chars<200){status('This looks like a scanned PDF, so there\'s no text for us to read. Enter the details yourself below.',true);renderPolicyForm({},false);return}
+    const F=extract(pages);
+    status(`Read ${pages.length} page${pages.length>1?'s':''}. Check the details below.`);
+    renderPolicyForm(F,true);
+  }catch(e){console.error(e);status(/password/i.test(e&&e.message)?'This PDF is password protected. Open it, print it to a new PDF, and try again.':'Sorry, we couldn\'t read that file. Try another copy, or paste the text instead.',true)}
+}
+$('file').addEventListener('change',e=>handleFiles(e.target.files));
+const drop=$('drop');
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>handleFiles(e.dataTransfer.files));
+$('readPaste').addEventListener('click',()=>{const t=$('pasted').value;if(t.trim().length<50){status('Paste a bit more of the policy text first.',true);return}$('files').innerHTML='';status('Read your pasted text. Check the details below.');renderPolicyForm(extract([t]),true)});
+$('sample').addEventListener('click',()=>{$('files').innerHTML='<li>📄 Sample policy (made up for this demo)</li>';status('Loaded a made-up sample policy. Try answering step 3 as if you had a 4-bedroom house in London.');renderPolicyForm(extract(SAMPLE),true)});
+$('manual').addEventListener('click',()=>{$('files').innerHTML='';status('');renderPolicyForm({},false)});
+$('to3').addEventListener('click',()=>{$('s3').hidden=false;$('s3').scrollIntoView({block:'start'})});
+$('to4').addEventListener('click',()=>{const A=readHome();if(!A.type){$('h_type').focus();$('h_type').scrollIntoView({block:'center'});return}renderReport(readPolicy(),A)});
+renderHomeForm();
+window.__ic={extract,check,rebuildEstimate,SAMPLE};
+</script>
+</body>
+</html>
