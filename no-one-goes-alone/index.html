@@ -91,6 +91,8 @@ nav a:hover{color:var(--accent);text-decoration:underline}
 .notice .when{color:var(--muted)}
 .notice h3{font-size:1.25rem;line-height:1.25}
 .notice .where{margin:0}
+.notice .addr{margin:0;padding:10px 12px;background:var(--paper);border-radius:6px}
+.notice .addr span{display:block;font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .notice .note{margin:0;color:var(--muted);font-size:.95rem}
 .places{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
 .places i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--need)}
@@ -181,7 +183,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
   <ol class="steps">
     <li><div><b>Apply with a work email</b>Faith funeral services, funeral directors, council bereavement teams, hospital and hospice chaplains.</div></li>
     <li><div><b>We check you by phone</b>A call to your organisation's public number before your first notice goes live.</div></li>
-    <li><div><b>Post in under a minute</b>Faith, time, place and how many people are needed. Subscribers nearby get an email.</div></li>
+    <li><div><b>Post in under a minute</b>Faith, time, exact address and how many people are needed. Subscribers nearby get an email.</div></li>
   </ol>
   <form class="box" id="postForm" novalidate>
     <strong>Try posting a notice</strong>
@@ -190,6 +192,8 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);f
       <label class="field" for="pRegion">Region<select id="pRegion"></select></label>
     </div>
     <label class="field" for="pTown">Town or city<input id="pTown" type="text" placeholder="e.g. Ilford" required></label>
+    <label class="field" for="pVenue">Venue name<input id="pVenue" type="text" placeholder="e.g. Cemetery chapel" required></label>
+    <label class="field" for="pAddr">Exact address and postcode<input id="pAddr" type="text" autocomplete="off" placeholder="Street, town and postcode" required></label>
     <div class="two">
       <label class="field" for="pWhen">Date and time<input id="pWhen" type="datetime-local" required></label>
       <label class="field" for="pNeed">People needed<input id="pNeed" type="number" min="1" max="30" value="8" required></label>
@@ -218,6 +222,7 @@ let notices=[
  {id:7,faith:"No religion",service:"Humanist ceremony and cremation",who:"A man aged 66",town:"Glasgow",region:"Scotland",venue:"Crematorium",when:at(5,9,30),need:6,going:1,note:"He served in the merchant navy. A celebrant will lead.",by:"A council bereavement officer"},
  {id:8,faith:"Christian",service:"Requiem Mass and burial",who:"A man aged 70",town:"Cardiff",region:"Wales",venue:"Parish church, then the cemetery",when:at(6,10,0),need:6,going:6,note:"Catholic service. Enough people now, and more are welcome.",by:"A parish office"}
 ];
+notices.forEach(n=>{n.addr="1 Example Road, "+n.town+" (sample address)"});
 const ET={
  "Muslim":{name:"Janazah",sub:"Short prayer, then burial. Usually within a day or two of death.",wear:"Modest, plain clothes covering arms and legs. Many women cover their hair. Shoes come off in the prayer hall.",happens:"The prayer takes a few minutes and is said standing in rows, with no bowing. The burial follows straight away, and those present help carry the coffin and fill the grave.",do:"If you are not Muslim, stand quietly behind the rows. Whether women go to the graveside differs between communities, so follow the organiser.",say:"\"Inna lillahi wa inna ilayhi raji'un\" (to God we belong and to Him we return).",long:"About an hour including the burial."},
  "Christian":{name:"Funeral service",sub:"A church or chapel service, then burial or cremation.",wear:"Dark or smart, quiet clothes unless the notice says otherwise.",happens:"A minister leads hymns, readings, prayers and a short address. A brief committal follows at the grave or crematorium. A Catholic Requiem Mass includes Communion.",do:"Stand and sit with everyone else. Join the hymns and prayers or stay quiet. Communion is optional, and you can stay in your seat.",say:"\"May they rest in peace.\"",long:"30 to 45 minutes. A Requiem Mass runs closer to an hour."},
@@ -248,6 +253,7 @@ function renderList(){
       <div class="top"><span class="faith">${esc(n.faith)}</span><span class="when">${esc(fmt(n.when))}</span>${n.draft?'<span class="sample">Your test notice</span>':""}</div>
       <h3>${esc(n.service)}</h3>
       <p class="where"><strong>${esc(n.who)}</strong> · ${esc(n.town)}, ${esc(n.region)}<br>${esc(n.venue)}</p>
+      <p class="addr"><span>Where to go</span>${esc(n.addr)}${n.draft?` · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n.addr)}" target="_blank" rel="noopener">Open in Maps</a>`:""}</p>
       ${n.note?`<p class="note">${esc(n.note)}</p>`:""}
       <div class="places" aria-hidden="true">${dots}</div>
       <p class="tally">${full?`${n.going} going. Enough people now.`:`${n.going} of ${n.need} going. ${n.need-n.going} more needed.`}</p>
@@ -255,7 +261,7 @@ function renderList(){
         <button type="button" class="btn${me?" going":""}" data-go="${n.id}">${me?"You're going. Tap to cancel":"I'll attend"}</button>
         <button type="button" class="link" data-et="${esc(n.faith)}">What to expect</button>
       </div>
-      ${me?'<p class="note">On the live site you would now get the full address, a calendar invite and the organiser\'s contact.</p>':""}
+      ${me?'<p class="note">On the live site you would now get a calendar invite and the organiser\'s contact.</p>':""}
       <p class="posted">Posted by ${esc(n.by)} · verified</p>
     </article>`}).join(""):`<div class="empty">No notices match. Try another faith or region, or set up an email alert below.</div>`;
 }
@@ -301,10 +307,13 @@ $("#postForm").addEventListener("submit",e=>{
   e.preventDefault();
   const town=$("#pTown").value.trim(),when=$("#pWhen").value,need=parseInt($("#pNeed").value,10),msg=$("#postMsg");
   if(!town){msg.textContent="Add the town or city.";return}
+  const venue=$("#pVenue").value.trim(),addr=$("#pAddr").value.trim();
+  if(!venue){msg.textContent="Add the venue name.";return}
+  if(addr.length<8){msg.textContent="Add the exact address and postcode so people know where to go.";return}
   if(!when||isNaN(new Date(when))){msg.textContent="Choose the date and time of the funeral.";return}
   if(!(need>=1&&need<=30)){msg.textContent="People needed must be between 1 and 30.";return}
   const f=$("#pFaith").value;
-  notices.push({id:nextId++,faith:f,service:ET[f].name,who:"Name withheld",town,region:$("#pRegion").value,venue:"Venue shared with attendees",when:new Date(when),need,going:0,note:$("#pNote").value.trim(),by:"Your organisation",draft:true});
+  notices.push({id:nextId++,faith:f,service:ET[f].name,who:"Name withheld",town,region:$("#pRegion").value,venue,addr,when:new Date(when),need,going:0,note:$("#pNote").value.trim(),by:"Your organisation",draft:true});
   faith="All";region="All UK";$("#region").value="All UK";renderChips();renderList();
   msg.textContent="Added to the board above for this visit only. Nothing was published.";
   $("#notices").scrollIntoView({behavior:"smooth"});
