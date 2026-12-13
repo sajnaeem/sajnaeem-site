@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No One Goes Alone: a UK noticeboard for funerals with no one to attend — Saj Naeem</title>
+<meta name="description" content="A prototype multi-faith noticeboard where mosques, churches, temples, gurdwaras, synagogues and councils post funerals for people with no family, so the community can attend.">
+<meta name="author" content="Saj Naeem">
+<link rel="canonical" href="https://sajnaeem.com/no-one-goes-alone/">
+<meta property="og:url" content="https://sajnaeem.com/no-one-goes-alone/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="No One Goes Alone">
+<meta property="og:description" content="Funerals for people with no family, posted by verified organisations so the community can turn up.">
+<meta property="og:site_name" content="Saj Naeem">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://sajnaeem.com/img/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* Plan: a civic noticeboard. Cool stone paper, deep teal ink accent, serif only for headings.
+   Signature: each notice shows a row of places, filled as people say they will come. One column, 680px. */
+:root{--paper:#ECEFEC;--card:#FBFCFA;--ink:#17262B;--muted:#55676A;--line:#C9D2CD;--accent:#1F5C5A;--on-accent:#FFFFFF;--need:#9A4A14;--done:#2D6B3F;
+--display:"Young Serif",Georgia,serif;--body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#111A1D;--card:#19262A;--ink:#E6ECE9;--muted:#9AABAA;--line:#2E3F42;--accent:#7CC6BD;--on-accent:#0D1A1C;--need:#E6A56A;--done:#8FCB9E}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#111A1D;--card:#19262A;--ink:#E6ECE9;--muted:#9AABAA;--line:#2E3F42;--accent:#7CC6BD;--on-accent:#0D1A1C;--need:#E6A56A;--done:#8FCB9E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+h2{font-size:1.6rem;line-height:1.2}
+section{padding:36px 0;border-top:1px solid var(--line)}
+.lede{color:var(--muted);margin:8px 0 20px;max-width:60ch}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:6px;padding:11px 18px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.sample{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--need);border:1px solid var(--need);border-radius:4px;padding:2px 7px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:16px 0}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between}
+.brand{font-family:var(--display);font-size:1.15rem}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+nav a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;padding:4px 0}
+nav a:hover{color:var(--accent);text-decoration:underline}
+.hero{padding:30px 0 40px}
+.hero h1{font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.05;margin:14px 0 14px}
+.hero p{font-size:1.1rem;max-width:52ch;margin:0 0 22px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}
+.hero a.btn{text-decoration:none;display:inline-block}
+</style>
+<header class="wrap">
+  <div class="bar">
+    <span class="brand">No One Goes Alone</span>
+    <nav aria-label="Sections">
+      <a href="#notices">Notices</a>
+      <a href="#alerts">Get alerts</a>
+      <a href="#etiquette">What to expect</a>
+      <a href="#organisations">For organisations</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <span class="sample">Prototype with sample notices</span>
+    <h1>Some funerals have no one coming. You can be the one who does.</h1>
+    <p>Mosques, churches, temples, gurdwaras, synagogues and councils post funerals for people with no family to attend. You choose your faith and area, and turn up when one is near you.</p>
+    <div class="acts">
+      <a class="btn" href="#notices">See this week's notices</a>
+      <a class="btn ghost" href="#alerts">Email me when one is near</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.filters{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.92rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:600}
+.field select,.field input{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-weight:400;font-size:1rem;width:100%}
+#count{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+#list{display:flex;flex-direction:column;gap:14px}
+.notice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--need);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.notice.full{border-left-color:var(--done)}
+.notice .top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:.8rem;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.notice .faith{color:var(--accent)}
+.notice .when{color:var(--muted)}
+.notice h3{font-size:1.25rem;line-height:1.25}
+.notice .where{margin:0}
+.notice .note{margin:0;color:var(--muted);font-size:.95rem}
+.places{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.places i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--need)}
+.places i.on{background:var(--need)}
+.full .places i{border-color:var(--done)}.full .places i.on{background:var(--done)}
+.tally{font-weight:600;color:var(--need);margin:0;font-variant-numeric:tabular-nums}
+.full .tally{color:var(--done)}
+.notice .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.notice .link{background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:.95rem}
+.going{background:transparent;border:1.5px solid var(--done);color:var(--done)}
+.posted{font-size:.82rem;color:var(--muted);margin:0}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:6px;padding:20px;color:var(--muted)}
+</style>
+<section id="notices"><div class="wrap">
+  <h2>Funerals that need people</h2>
+  <p class="lede">Every notice comes from a verified organisation. Dots show the places still to fill.</p>
+  <div class="filters">
+    <div class="chips" id="faithChips" role="group" aria-label="Filter by faith"></div>
+    <label class="field" for="region">Region
+      <select id="region"></select>
+    </label>
+  </div>
+  <p id="count" aria-live="polite"></p>
+  <div id="list"></div>
+</div></section>
+
+<style>
+form.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:14px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-size:.88rem;font-weight:600;padding:0;margin-bottom:6px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 16px}
+.checks label{display:flex;gap:6px;align-items:center}
+.result{border-left:4px solid var(--accent);background:var(--card);padding:14px 16px;border-radius:0 6px 6px 0;margin-top:14px}
+.result p{margin:0 0 6px}.result p:last-child{margin:0}
+.mail{font-size:.92rem;border:1px solid var(--line);border-radius:6px;padding:12px;margin-top:10px;background:var(--paper)}
+.mail b{display:block}
+</style>
+<section id="alerts"><div class="wrap">
+  <h2>Get an email when one is near you</h2>
+  <p class="lede">One email per funeral, only for the faiths and region you pick. Nothing else.</p>
+  <form class="box" id="alertForm" novalidate>
+    <label class="field" for="email">Email address
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    </label>
+    <fieldset>
+      <legend>Faiths you would attend for</legend>
+      <div class="checks" id="alertFaiths"></div>
+    </fieldset>
+    <label class="field" for="alertRegion">Your region
+      <select id="alertRegion"></select>
+    </label>
+    <div><button class="btn" type="submit">Set up my alerts</button></div>
+  </form>
+  <div id="alertResult" aria-live="polite"></div>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+#card h3{font-size:1.35rem;margin-bottom:4px}
+#card .sub{color:var(--muted);margin:0 0 14px}
+#card dl{margin:0;display:grid;gap:12px}
+#card dt{font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+#card dd{margin:2px 0 0}
+.caveat{font-size:.9rem;color:var(--muted);margin:14px 0 0}
+</style>
+<section id="etiquette"><div class="wrap">
+  <h2>What to expect when you get there</h2>
+  <p class="lede">You do not need to share the faith to stand with someone. A short guide for each tradition.</p>
+  <div class="tabs chips" id="etTabs" role="group" aria-label="Choose a tradition"></div>
+  <div id="card" aria-live="polite"></div>
+  <p class="caveat">Customs differ between communities. The organiser's note on each notice comes first. These cards need sign-off from faith leaders before launch.</p>
+</div></section>
+
+<style>
+.steps{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2rem 1fr;gap:10px}
+.steps li::before{content:counter(s);font-family:var(--display);font-size:1.3rem;color:var(--accent);line-height:1.2}
+.steps b{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+a{color:var(--accent)}
+footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+<section id="organisations"><div class="wrap">
+  <h2>For organisations</h2>
+  <p class="lede">Only verified organisations can post. That keeps hoaxes out and stops strangers arriving at private funerals.</p>
+  <ol class="steps">
+    <li><div><b>Apply with a work email</b>Faith funeral services, funeral directors, council bereavement teams, hospital and hospice chaplains.</div></li>
+    <li><div><b>We check you by phone</b>A call to your organisation's public number before your first notice goes live.</div></li>
+    <li><div><b>Post in under a minute</b>Faith, time, place and how many people are needed. Subscribers nearby get an email.</div></li>
+  </ol>
+  <form class="box" id="postForm" novalidate>
+    <strong>Try posting a notice</strong>
+    <div class="two">
+      <label class="field" for="pFaith">Faith or tradition<select id="pFaith"></select></label>
+      <label class="field" for="pRegion">Region<select id="pRegion"></select></label>
+    </div>
+    <label class="field" for="pTown">Town or city<input id="pTown" type="text" placeholder="e.g. Ilford" required></label>
+    <div class="two">
+      <label class="field" for="pWhen">Date and time<input id="pWhen" type="datetime-local" required></label>
+      <label class="field" for="pNeed">People needed<input id="pNeed" type="number" min="1" max="30" value="8" required></label>
+    </div>
+    <label class="field" for="pNote">Note for attendees (optional)<input id="pNote" type="text" placeholder="e.g. Six people needed to carry"></label>
+    <div><button class="btn" type="submit">Post to the board</button></div>
+    <p id="postMsg" class="posted" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  This is a prototype. Every notice here is invented, no email is sent and nothing you enter is saved or shared. "No One Goes Alone" is a working title. A project by <a href="https://sajnaeem.com">Saj Naeem</a>, alongside the <a href="https://janazah.sajnaeem.com">Janazah Guide</a> for Muslim burials in the UK.
+</div></footer>
+
+<script>
+const FAITHS=["Muslim","Christian","Hindu","Sikh","Jewish","Buddhist","No religion"];
+const REGIONS=["London","South East","South West","East of England","East Midlands","West Midlands","Yorkshire","North West","North East","Scotland","Wales","Northern Ireland"];
+function at(days,h,m){const d=new Date();d.setDate(d.getDate()+days);d.setHours(h,m,0,0);return d}
+let notices=[
+ {id:1,faith:"Muslim",service:"Janazah prayer, then burial",who:"A man aged 81",town:"Ilford",region:"London",venue:"Mosque prayer hall, then the cemetery",when:at(1,13,30),need:15,going:4,note:"Prayer straight after Dhuhr. Six people needed to carry.",by:"A mosque funeral service"},
+ {id:2,faith:"Jewish",service:"Levaya (funeral and burial)",who:"A man aged 88",town:"Manchester",region:"North West",venue:"Cemetery prayer hall",when:at(1,14,0),need:10,going:7,note:"Three more needed to make a minyan so Kaddish can be said.",by:"A burial society"},
+ {id:3,faith:"Hindu",service:"Antim Sanskar (cremation)",who:"A woman aged 79",town:"Leicester",region:"East Midlands",venue:"Crematorium chapel",when:at(2,12,0),need:8,going:5,note:"Please wear white or pale colours.",by:"A temple volunteer group"},
+ {id:4,faith:"Christian",service:"Funeral service and burial",who:"A woman aged 92",town:"Leeds",region:"Yorkshire",venue:"Cemetery chapel",when:at(3,11,0),need:8,going:2,note:"Church of England service. She lived alone for many years.",by:"A council bereavement officer"},
+ {id:5,faith:"Buddhist",service:"Chanting and cremation",who:"A man aged 73",town:"Brighton",region:"South East",venue:"Crematorium chapel",when:at(3,15,0),need:5,going:2,note:"A monk will lead. Sitting quietly is all that is asked.",by:"A hospice chaplain"},
+ {id:6,faith:"Sikh",service:"Antam Sanskar (cremation)",who:"A man aged 74",town:"Wolverhampton",region:"West Midlands",venue:"Crematorium, then the gurdwara",when:at(4,10,30),need:10,going:3,note:"Please bring a head covering. Langar is served afterwards.",by:"A gurdwara committee"},
+ {id:7,faith:"No religion",service:"Humanist ceremony and cremation",who:"A man aged 66",town:"Glasgow",region:"Scotland",venue:"Crematorium",when:at(5,9,30),need:6,going:1,note:"He served in the merchant navy. A celebrant will lead.",by:"A council bereavement officer"},
+ {id:8,faith:"Christian",service:"Requiem Mass and burial",who:"A man aged 70",town:"Cardiff",region:"Wales",venue:"Parish church, then the cemetery",when:at(6,10,0),need:6,going:6,note:"Catholic service. Enough people now, and more are welcome.",by:"A parish office"}
+];
+const ET={
+ "Muslim":{name:"Janazah",sub:"Short prayer, then burial. Usually within a day or two of death.",wear:"Modest, plain clothes covering arms and legs. Many women cover their hair. Shoes come off in the prayer hall.",happens:"The prayer takes a few minutes and is said standing in rows, with no bowing. The burial follows straight away, and those present help carry the coffin and fill the grave.",do:"If you are not Muslim, stand quietly behind the rows. Whether women go to the graveside differs between communities, so follow the organiser.",say:"\"Inna lillahi wa inna ilayhi raji'un\" (to God we belong and to Him we return).",long:"About an hour including the burial."},
+ "Christian":{name:"Funeral service",sub:"A church or chapel service, then burial or cremation.",wear:"Dark or smart, quiet clothes unless the notice says otherwise.",happens:"A minister leads hymns, readings, prayers and a short address. A brief committal follows at the grave or crematorium. A Catholic Requiem Mass includes Communion.",do:"Stand and sit with everyone else. Join the hymns and prayers or stay quiet. Communion is optional, and you can stay in your seat.",say:"\"May they rest in peace.\"",long:"30 to 45 minutes. A Requiem Mass runs closer to an hour."},
+ "Hindu":{name:"Antim Sanskar",sub:"The last rites, almost always a cremation.",wear:"White or pale, plain clothes. Black is usually avoided.",happens:"A priest leads mantras and prayers. The coffin is often open, and those present may be invited to offer flowers.",do:"Sit or stand quietly and follow the priest's lead. Remove shoes if any part is held in a home or temple.",say:"\"Om Shanti\" (peace).",long:"About an hour."},
+ "Sikh":{name:"Antam Sanskar",sub:"Prayers at the crematorium, often followed by the gurdwara.",wear:"Plain, subdued or white clothes. Everyone covers their head, so bring a scarf or bandana.",happens:"The evening prayer Kirtan Sohila and the Ardas are said before the cremation. Many go on to the gurdwara for prayers and langar, a shared meal.",do:"Stay calm and quiet, as loud grieving is discouraged. In the gurdwara, remove shoes, keep your head covered and sit on the floor.",say:"\"Waheguru\" (the name of God), said quietly.",long:"30 to 45 minutes at the crematorium, longer with the gurdwara."},
+ "Jewish":{name:"Levaya",sub:"A short service and burial, held as soon as possible.",wear:"Dark, modest clothes. Men cover their heads, and a kippah is usually provided.",happens:"Psalms and a eulogy, then the coffin is taken to the grave. Those present take turns to shovel earth. Kaddish is said if ten Jewish adults are present. Orthodox communities count ten men.",do:"Do not bring flowers. Take a turn with the shovel if you wish, and place it back in the earth for the next person.",say:"In Britain, \"I wish you long life\" to any mourners.",long:"30 to 45 minutes."},
+ "Buddhist":{name:"Buddhist funeral",sub:"Usually a cremation. Practice differs a lot between traditions.",wear:"Plain, subdued clothes. Some traditions wear white.",happens:"Monks or a teacher lead chanting and a period of quiet reflection. There may be an offering of incense or flowers.",do:"Sit quietly. You can join the chanting from a sheet if one is handed out, or just listen.",say:"Silence is fine. A small bow to the coffin is a common mark of respect.",long:"30 to 60 minutes."},
+ "No religion":{name:"Humanist or civil ceremony",sub:"A ceremony with no prayers, led by a celebrant.",wear:"Smart and quiet unless the notice asks for something else.",happens:"The celebrant tells the person's story as far as it is known, with music, a reading and a moment of silence before the committal.",do:"Listen. If little is known about the person, your presence is the tribute.",say:"Nothing is required.",long:"About 30 minutes."}
+};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let faith="All",region="All UK",mine=new Set(),etFaith="Muslim",nextId=100;
+
+function fmt(d){return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}
+function opts(el,list,first){el.innerHTML=(first?[first]:[]).concat(list).map(x=>`<option>${esc(x)}</option>`).join("")}
+
+function renderChips(){
+  $("#faithChips").innerHTML=["All"].concat(FAITHS).map(f=>`<button type="button" class="chip" data-f="${esc(f)}" aria-pressed="${f===faith}">${esc(f)}</button>`).join("");
+}
+function renderList(){
+  const shown=notices.filter(n=>(faith==="All"||n.faith===faith)&&(region==="All UK"||n.region===region)).sort((a,b)=>a.when-b.when);
+  const short=shown.filter(n=>n.going<n.need).length;
+  $("#count").textContent=shown.length?`${shown.length} ${shown.length===1?"notice":"notices"}, ${short} still short of people.`:"";
+  $("#list").innerHTML=shown.length?shown.map(n=>{
+    const full=n.going>=n.need,me=mine.has(n.id);
+    const dots=Array.from({length:Math.max(n.need,n.going)},(_,i)=>`<i class="${i<n.going?"on":""}"></i>`).join("");
+    return `<article class="notice${full?" full":""}">
+      <div class="top"><span class="faith">${esc(n.faith)}</span><span class="when">${esc(fmt(n.when))}</span>${n.draft?'<span class="sample">Your test notice</span>':""}</div>
+      <h3>${esc(n.service)}</h3>
+      <p class="where"><strong>${esc(n.who)}</strong> · ${esc(n.town)}, ${esc(n.region)}<br>${esc(n.venue)}</p>
+      ${n.note?`<p class="note">${esc(n.note)}</p>`:""}
+      <div class="places" aria-hidden="true">${dots}</div>
+      <p class="tally">${full?`${n.going} going. Enough people now.`:`${n.going} of ${n.need} going. ${n.need-n.going} more needed.`}</p>
+      <div class="acts">
+        <button type="button" class="btn${me?" going":""}" data-go="${n.id}">${me?"You're going. Tap to cancel":"I'll attend"}</button>
+        <button type="button" class="link" data-et="${esc(n.faith)}">What to expect</button>
+      </div>
+      ${me?'<p class="note">On the live site you would now get the full address, a calendar invite and the organiser\'s contact.</p>':""}
+      <p class="posted">Posted by ${esc(n.by)} · verified</p>
+    </article>`}).join(""):`<div class="empty">No notices match. Try another faith or region, or set up an email alert below.</div>`;
+}
+function renderEt(){
+  $("#etTabs").innerHTML=FAITHS.map(f=>`<button type="button" class="chip" data-tab="${esc(f)}" aria-pressed="${f===etFaith}">${esc(f)}</button>`).join("");
+  const e=ET[etFaith];
+  $("#card").innerHTML=`<h3>${esc(e.name)}</h3><p class="sub">${esc(e.sub)}</p><dl>
+    <div><dt>What to wear</dt><dd>${esc(e.wear)}</dd></div>
+    <div><dt>What happens</dt><dd>${esc(e.happens)}</dd></div>
+    <div><dt>What you do</dt><dd>${esc(e.do)}</dd></div>
+    <div><dt>What people say</dt><dd>${esc(e.say)}</dd></div>
+    <div><dt>How long</dt><dd>${esc(e.long)}</dd></div></dl>`+(etFaith==="Muslim"?'<p class="caveat">Arranging a burial yourself? The <a href="https://janazah.sajnaeem.com">Janazah Guide</a> walks you through it step by step.</p>':"");
+}
+
+opts($("#region"),REGIONS,"All UK");opts($("#alertRegion"),REGIONS);opts($("#pRegion"),REGIONS);opts($("#pFaith"),FAITHS);
+$("#alertFaiths").innerHTML=FAITHS.map((f,i)=>`<label><input type="checkbox" id="af${i}" value="${esc(f)}"${i===0?" checked":""}> ${esc(f)}</label>`).join("")+`<label><input type="checkbox" id="afAll" value="any"> Any faith</label>`;
+renderChips();renderList();renderEt();
+
+$("#faithChips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;faith=b.dataset.f;renderChips();renderList()});
+$("#region").addEventListener("change",e=>{region=e.target.value;renderList()});
+$("#list").addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]"),t=e.target.closest("[data-et]");
+  if(g){const id=+g.dataset.go,n=notices.find(x=>x.id===id);if(mine.has(id)){mine.delete(id);n.going--}else{mine.add(id);n.going++}renderList()}
+  if(t){etFaith=t.dataset.et;renderEt();$("#etiquette").scrollIntoView({behavior:"smooth"})}
+});
+$("#etTabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;etFaith=b.dataset.tab;renderEt()});
+
+$("#alertForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const email=$("#email").value.trim(),out=$("#alertResult");
+  const any=$("#afAll").checked;
+  const picked=any?["any faith"]:[...document.querySelectorAll("#alertFaiths input:checked")].map(i=>i.value);
+  if(!/^\S+@\S+\.\S+$/.test(email)){out.innerHTML='<div class="result"><p>Enter a full email address, like name@example.com.</p></div>';return}
+  if(!picked.length){out.innerHTML='<div class="result"><p>Tick at least one faith, or "Any faith".</p></div>';return}
+  const reg=$("#alertRegion").value;
+  const eg=notices.find(n=>n.region===reg&&(any||picked.includes(n.faith)))||notices.find(n=>any||picked.includes(n.faith))||notices[0];
+  out.innerHTML=`<div class="result"><p><strong>That is how sign-up will work.</strong> This prototype sends nothing and has not saved ${esc(email)}.</p>
+  <p>On the live site you would hear about ${esc(picked.join(", "))} funerals in ${esc(reg)}. An alert would look like this:</p>
+  <div class="mail"><b>${esc(eg.faith)} funeral near you needs ${Math.max(eg.need-eg.going,1)} more people</b>${esc(eg.service)} · ${esc(eg.town)} · ${esc(fmt(eg.when))}<br>${esc(eg.note)}</div></div>`;
+});
+
+$("#postForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const town=$("#pTown").value.trim(),when=$("#pWhen").value,need=parseInt($("#pNeed").value,10),msg=$("#postMsg");
+  if(!town){msg.textContent="Add the town or city.";return}
+  if(!when||isNaN(new Date(when))){msg.textContent="Choose the date and time of the funeral.";return}
+  if(!(need>=1&&need<=30)){msg.textContent="People needed must be between 1 and 30.";return}
+  const f=$("#pFaith").value;
+  notices.push({id:nextId++,faith:f,service:ET[f].name,who:"Name withheld",town,region:$("#pRegion").value,venue:"Venue shared with attendees",when:new Date(when),need,going:0,note:$("#pNote").value.trim(),by:"Your organisation",draft:true});
+  faith="All";region="All UK";$("#region").value="All UK";renderChips();renderList();
+  msg.textContent="Added to the board above for this visit only. Nothing was published.";
+  $("#notices").scrollIntoView({behavior:"smooth"});
+});
+</script>
+</body>
+</html>
